@@ -90,6 +90,13 @@
         runtimeInputs = [ pkgs.curl pkgs.jq pkgs.coreutils ];
         text = builtins.readFile ../scripts/claude-notify.sh;
       };
+
+      # GUI testing for agents: the app runs in a contained headless umbriel and takes input over wayvnc.
+      offscreen = pkgs.writeShellApplication {
+        name = "offscreen";
+        runtimeInputs = with pkgs; [ umbriel wayvnc python3Packages.vncdotool grim wlr-randr dbus util-linux procps gnugrep coreutils ];
+        text = builtins.readFile ../scripts/offscreen.sh;
+      };
     in
     {
       # ln -sf tolerates Claude Code overwriting settings.json at runtime; home.file would collide.
@@ -114,6 +121,7 @@
       home.packages = [
         claude # wrapped claude-code with --mcp-config
         claude-notify
+        offscreen
         pkgs.playwright-mcp # bundles its own NixOS chromium
         pkgs.context7-mcp
         chrome-devtools-mcp
