@@ -230,7 +230,9 @@ leaves a flag at `$XDG_RUNTIME_DIR/claude-notify/<session id>` holding its mode,
 agents still running is a pause and sends nothing. The hook deletes a `once` flag on the first real
 `Stop`, and since it runs `async` the mod cannot wait for that, so its `classic.Stop` hook repeats
 the background-agent check to clear the footer label. The mod deletes the flag when the session
-ends, `/clear` included. The bot token and chat id live in `~/.claude/telegram-notify.env`,
+ends, `/clear` included. Messages go through the Bot API's `sendRichMessage`, which renders
+Claude's markdown as is; it refuses a whole message over an image URL it cannot fetch, so the hook
+cuts local images down to their alt text, and anything else it refuses goes as plain text. The bot token and chat id live in `~/.claude/telegram-notify.env`,
 outside the repo.
 
 ## Conventions

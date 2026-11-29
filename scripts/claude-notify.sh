@@ -18,17 +18,24 @@ env_file="$HOME/.claude/telegram-notify.env"
 . "$env_file"
 
 cwd=$(jq -r '.cwd // ""' <<<"$input")
-text="$HOSTNAME: ${cwd/#"$HOME"/\~}"
+text="**$HOSTNAME** \`${cwd/#"$HOME"/\~}\`"
 
 if [ "$event" = Stop ]; then
+  # Telegram refuses a whole rich message over an image it cannot fetch, so a local one keeps only its alt text.
   last=$(jq -r '.last_assistant_message // ""
-    | if length > 1500 then .[:1500] + "..." else . end' <<<"$input")
+    | gsub("!\\[(?<alt>[^]]*)\\]\\((?!https?://)[^)]*\\)"; if .alt == "" then "" else "*\(.alt)*" end)
+    | if length > 3500 then .[:3500] + "..." else . end' <<<"$input")
   text+=$'\nDone.\n\n'"$last"
 else
-  text+=$'\n'"Claude needs your permission to use $(jq -r '.tool_name // "a tool"' <<<"$input")."
+  text+=$'\n'"Claude needs your permission to use $(jq -r 'if .tool_name then "`\(.tool_name)`" else "a tool" end' <<<"$input")."
 fi
 
-curl -fsS --max-time 10 -o /dev/null \
-  --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
-  --data-urlencode "text=$text" \
-  "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage"
+api="https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN"
+# The home line resets some new connections mid-handshake, so a send retries before it gives up.
+send() {
+  curl -fsS --max-time 5 --retry 2 --retry-all-errors --retry-max-time 5 -o /dev/null \
+    --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" "$@"
+}
+# A rich message renders Claude's markdown as is; anything it still refuses goes as plain text.
+send --data-urlencode "rich_message=$(jq -n --arg md "$text" '{markdown: $md}')" "$api/sendRichMessage" ||
+  send --data-urlencode "text=$text" "$api/sendMessage"
