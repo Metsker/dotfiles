@@ -38,8 +38,8 @@
       };
       # Its folders follow the color scheme (FollowsColorScheme), which noctalia, luciole and KDE apps fill from the palette.
       iconTheme = {
-        name = "Gruvbox-Plus-Dark";
-        package = pkgs.gruvbox-plus-icons;
+        name = "Colloid-Dark";
+        package = pkgs.colloid-icon-theme;
       };
       # Repeat the import noctalia's apply.sh looks for: seeing it there, the script leaves this
       # read-only store symlink alone instead of rewriting it.
@@ -77,11 +77,11 @@
         };
         WM.activeFont = "JetBrainsMono Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1";
         # Qt has no icon theme of its own; without this Qt apps fall back to hicolor and show blanks.
-        Icons.Theme = "Gruvbox-Plus-Dark";
+        Icons.Theme = "Colloid-Dark";
       };
     };
 
-    # Gruvbox Plus inherits breeze-dark for every icon it does not draw.
+    # Colloid inherits breeze for every icon it does not draw.
     home.packages = [ pkgs.kdePackages.breeze-icons ];
 
     # Hide KDE System Settings from the noctalia launcher - platformTheme "kde" pulls it in as a
