@@ -31,5 +31,6 @@
     # A whole directory, not `recursive`: `recursive` copies each file into the store, and noctalia's
     # theme template writes noctalia.toml into this directory, which config.toml then includes.
     xdg.configFile.umbriel.source = dotfile "umbriel";
+    xdg.configFile.xdg-desktop-portal-umbriel.source = dotfile "xdg-desktop-portal-umbriel";
   };
 }

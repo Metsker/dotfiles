@@ -1,0 +1,3 @@
+# Without max_fps the portal announces no frame rate, and WebKit's WebRTC then sends no frames.
+[screencast]
+max_fps = 60
