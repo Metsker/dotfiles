@@ -92,7 +92,8 @@
     "typescript-lsp@claude-plugins-official": true,
     "mattpocock-skills@mattpocock": true,
     "andrej-karpathy-skills@karpathy-skills": true,
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "terminal-browser@terminal-browser": true
   },
   "extraKnownMarketplaces": {
     "context-mode": {
@@ -118,6 +119,12 @@
         "source": "github",
         "repo": "forrestchang/andrej-karpathy-skills"
       }
+    },
+    "terminal-browser": {
+      "source": {
+        "source": "github",
+        "repo": "zenbu-labs/terminal-browser"
+      }
     }
   },
   "spinnerTipsEnabled": false,
@@ -136,6 +143,11 @@
     "inline-images": {
       "options": {
         "cellAspect": 2.25
+      }
+    },
+    "terminal-browser@terminal-browser": {
+      "options": {
+        "agentTool": true
       }
     }
   },

@@ -210,6 +210,16 @@ terminal cell's height over width, since the mod API exposes no cell size. Claud
 those graphics when the terminal answers XTVERSION as kitty 0.28+ or Ghostty, which herdr does not,
 so the same `env` sets `CLAUDE_CODE_FORCE_TERMINAL_IMAGES=1`.
 
+**terminal-browser** is Chromium drawn over kitty graphics. Its CLI is the release tarball patched in
+`agents.nix` (not in nixpkgs; bump version + hash there, `terminal-browser upgrade` cannot work here),
+and its Claude plugin (`/browser`, plus an open/close tool for the model via `agentTool`) comes from
+the `terminal-browser` marketplace in `settings.json`, running the CLI from PATH. The plugin's pane
+gets mouse input in cells, so clicks can land a row off; `terminal-browser open --split right` opens
+a herdr split with exact clicks instead, and is what its auto-linked `terminal-browser` skill uses.
+On first run it links that skill into `~/.claude/skills` and `~/.agents/skills` itself. `kitty_graphics = true`
+in `config/herdr/config.toml` is herdr's default, spelled out because terminal-browser otherwise
+appends its own `[experimental]` copy through the symlink.
+
 Telegram pings are off by default and toggled per session: the `notify` mod's `/notify` (it runs
 mid-turn too) leaves a flag at `$XDG_RUNTIME_DIR/claude-notify/<session id>` and removes it on the
 next `/notify`, and the hook `claude-notify` (`scripts/claude-notify.sh`) sends only for a session

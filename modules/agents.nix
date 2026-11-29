@@ -38,6 +38,62 @@
         '';
       });
 
+      # Release tarball, Electron patched like electron-bin; bump version + hash here, since `terminal-browser upgrade` cannot run.
+      terminal-browser = pkgs.stdenv.mkDerivation (finalAttrs: {
+        pname = "terminal-browser";
+        version = "0.16.3";
+        src = pkgs.fetchurl {
+          url = "https://terminal-browser.sh/install/dl/stable/v${finalAttrs.version}/terminal-browser-linux-x64.tar.gz";
+          hash = "sha256-tmGZ9H7BiwCkdCPMgJXcBomOrtDE8keiUs/OdjiOoVE=";
+        };
+        nativeBuildInputs = with pkgs; [ autoPatchelfHook makeWrapper wrapGAppsHook3 ];
+        buildInputs = with pkgs; [
+          alsa-lib
+          at-spi2-atk
+          cairo
+          cups
+          dbus
+          expat
+          gdk-pixbuf
+          glib
+          gtk3
+          nss
+          nspr
+          pango
+          systemd
+          libdrm
+          libgbm
+          libxkbcommon
+          libxshmfence
+          stdenv.cc.cc.lib
+          libx11
+          libxcb
+          libxcomposite
+          libxdamage
+          libxext
+          libxfixes
+          libxrandr
+        ];
+        # Chromium dlopens these, so no NEEDED entry tells autoPatchelf about them.
+        appendRunpaths = [
+          (lib.makeLibraryPath (with pkgs; [ libGL vulkan-loader libnotify pipewire libpulseaudio libsecret pciutils ]))
+        ];
+        dontBuild = true;
+        dontWrapGApps = true;
+        installPhase = ''
+          runHook preInstall
+          mkdir -p $out/libexec/terminal-browser
+          cp -r . $out/libexec/terminal-browser/
+          ln -sf ${lib.getLib pkgs.vulkan-loader}/lib/libvulkan.so.1 $out/libexec/terminal-browser/electron/libvulkan.so.1
+          runHook postInstall
+        '';
+        preFixup = ''
+          makeWrapper $out/libexec/terminal-browser/bin/terminal-browser $out/bin/terminal-browser \
+            "''${gappsWrapperArgs[@]}" \
+            --set TERMINAL_BROWSER_NO_TELEMETRY 1
+        '';
+      });
+
       # Single declarative source of truth for MCP servers: Claude loads it via --mcp-config,
       # pi reads it as its user-level mcp.json - both take the same mcpServers shape.
       mcpConfig = pkgs.writeText "mcp.json" (builtins.toJSON {
@@ -118,16 +174,17 @@
         ".pi/agent/mcp.json".source = mcpConfig;
       };
 
-      home.packages = [
+      home.packages = with pkgs; [
         claude # wrapped claude-code with --mcp-config
         claude-notify
         offscreen
-        pkgs.playwright-mcp # bundles its own NixOS chromium
-        pkgs.context7-mcp
+        playwright-mcp # bundles its own NixOS chromium
+        context7-mcp
         chrome-devtools-mcp
+        terminal-browser # the terminal-browser Claude plugin in settings.json runs it from PATH
 
-        pkgs.pi-coding-agent
-        pkgs.opencode
+        pi-coding-agent
+        opencode
       ];
 
       programs.fish.shellAliases.c = "claude";
