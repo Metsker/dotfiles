@@ -1,7 +1,7 @@
-export type IsOn = boolean
+export type Mode = 'off' | 'once' | 'session'
 
 declare module 'claude-code' {
   interface PluginState {
-    notify: { isOn: IsOn }
+    notify: { mode: Mode }
   }
 }

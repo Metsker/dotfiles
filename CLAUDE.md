@@ -220,13 +220,17 @@ On first run it links that skill into `~/.claude/skills` and `~/.agents/skills` 
 in `config/herdr/config.toml` is herdr's default, spelled out because terminal-browser otherwise
 appends its own `[experimental]` copy through the symlink.
 
-Telegram pings are off by default and toggled per session: the `notify` mod's `/notify` (it runs
-mid-turn too) leaves a flag at `$XDG_RUNTIME_DIR/claude-notify/<session id>` and removes it on the
-next `/notify`, and the hook `claude-notify` (`scripts/claude-notify.sh`) sends only for a session
-with that flag. It runs on `Stop` and `PermissionRequest` rather than `Notification`, whose
-`idle_prompt` waits `messageIdleNotifThresholdMs` (60 s) and `permission_prompt` a fixed 6 s; a
-`Stop` with background agents still running is a pause and sends nothing. The mod deletes the flag
-when the session ends, `/clear` included. The bot token and chat id live in `~/.claude/telegram-notify.env`,
+Telegram pings are off by default and toggled per session by the `notify` mod's two commands
+(both run mid-turn too): `/notify-session` pings every finished turn until it runs again, and
+`/notify-once` pings the next finished turn only, plus any permission prompt before it. Either
+leaves a flag at `$XDG_RUNTIME_DIR/claude-notify/<session id>` holding its mode, and the hook
+`claude-notify` (`scripts/claude-notify.sh`) sends only for a session with that flag. It runs on
+`Stop` and `PermissionRequest` rather than `Notification`, whose `idle_prompt` waits
+`messageIdleNotifThresholdMs` (60 s) and `permission_prompt` a fixed 6 s; a `Stop` with background
+agents still running is a pause and sends nothing. The hook deletes a `once` flag on the first real
+`Stop`, and since it runs `async` the mod cannot wait for that, so its `classic.Stop` hook repeats
+the background-agent check to clear the footer label. The mod deletes the flag when the session
+ends, `/clear` included. The bot token and chat id live in `~/.claude/telegram-notify.env`,
 outside the repo.
 
 ## Conventions

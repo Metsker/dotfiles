@@ -4,16 +4,19 @@ input=$(cat)
 # A turn that ends on running background agents is a pause - they wake the session again.
 agents=$(jq '[.background_tasks[]? | select(.type != "shell" and .type != "monitor")] | length' <<<"$input")
 [ "$agents" = 0 ] || exit 0
-# Off unless the notify mod's /notify left a flag for this session; it stays until /notify again.
+# Off unless the notify mod's /notify-once or /notify-session left a flag for this session.
 session=$(jq -r '.session_id // ""' <<<"$input")
-[ -e "${XDG_RUNTIME_DIR:-/tmp}/claude-notify/$session" ] || exit 0
+flag="${XDG_RUNTIME_DIR:-/tmp}/claude-notify/$session"
+[ -e "$flag" ] || exit 0
+event=$(jq -r '.hook_event_name // ""' <<<"$input")
+# A once flag is spent by the first finished turn, sent or not, so the mod's footer can drop it at once.
+if [ "$event" = Stop ] && [ "$(<"$flag")" = once ]; then rm -f "$flag"; fi
 
 env_file="$HOME/.claude/telegram-notify.env"
 [ -r "$env_file" ] || exit 0
 # shellcheck source=/dev/null
 . "$env_file"
 
-event=$(jq -r '.hook_event_name // ""' <<<"$input")
 cwd=$(jq -r '.cwd // ""' <<<"$input")
 text="$HOSTNAME: ${cwd/#"$HOME"/\~}"
 
