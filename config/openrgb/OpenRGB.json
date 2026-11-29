@@ -1,18 +1,8 @@
 {
     "AutoStart": {
-        "client": "localhost:6742",
-        "custom": "",
+        "custom_arguments": "",
         "enabled": false,
-        "host": "0.0.0.0",
-        "port": "6742",
-        "profile": "carrot",
-        "setclient": false,
-        "setcustom": false,
-        "setminimized": false,
-        "setprofile": false,
-        "setserver": false,
-        "setserverhost": false,
-        "setserverport": false
+        "start_minimized": false
     },
     "Detectors": {
         "detectors": {
@@ -2007,20 +1997,6 @@
         "theme": "Auto"
     },
     "UserInterface": {
-        "autoload_profiles": {
-            "exit_profile": {
-                "enabled": false,
-                "name": ""
-            },
-            "resume_profile": {
-                "enabled": false,
-                "name": ""
-            },
-            "suspend_profile": {
-                "enabled": false,
-                "name": "carrot"
-            }
-        },
         "geometry": {
             "height": 0,
             "load_geometry": false,
@@ -2029,9 +2005,9 @@
             "x": 0,
             "y": 0
         },
-        "greyscale_tray_icon": false,
         "language": "System Default",
         "minimize_on_close": true,
+        "monochrome_tray_icon": false,
         "run_zone_checks": false
     }
 }
