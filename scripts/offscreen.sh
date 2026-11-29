@@ -90,9 +90,9 @@ find_display() {
   return 1
 }
 
-# umbriel's defaults, except that every window stays visible and nothing else starts.
+# umbriel's defaults, except that every window stays visible, nothing else starts, and borders match the user's.
 write_config() {
-  printf '[general]\nautostart = []\nxwayland = false\nshow_cheatsheet = false\n\n[layout]\nmode = "dwindle"\n' \
+  printf '[general]\nautostart = []\nxwayland = false\nshow_cheatsheet = false\n\n[layout]\nmode = "dwindle"\n\n[appearance]\nborder_width = 2\ncorner_radius = 0\n' \
     >"$dir/umbriel.toml"
 }
 
