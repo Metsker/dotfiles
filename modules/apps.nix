@@ -52,68 +52,88 @@
     })
   ];
 
-  flake.modules.homeManager.metsker = { pkgs, ... }: {
-    imports = [ inputs.zen-browser.homeModules.default ];
+  flake.modules.homeManager.metsker = { config, pkgs, ... }:
+    let
+      # The dev build is the daily browser: it reads ~/dev/teal/data in place.
+      teal = "${config.home.homeDirectory}/dev/teal/build/teal";
+      # Named for the window's app_id, so launchers and the bar match its windows to this entry.
+      browser = "teal.desktop";
+    in
+    {
+      imports = [ inputs.zen-browser.homeModules.default ];
 
-    programs.zen-browser = {
-      enable = true;
-      profiles.default.settings = {
-        "toolkit.legacyUserProfileCustomizations.stylesheets" = false;
-        "zen.theme.content-element-separation" = 0;
-        "zen.view.experimental-no-window-controls" = true;
-        "zen.widget.linux.transparency" = false;
-        "browser.tabs.allow_transparent_browser" = true;
-        "browser.tabs.hoverPreview.enabled" = true;
-        # Default 2 (auto) only picks the portal when sandboxed; 1 forces it, so uploads get the portal picker.
-        "widget.use-xdg-desktop-portal.file-picker" = 1;
+      xdg.desktopEntries.teal = {
+        name = "Teal";
+        genericName = "Web Browser";
+        exec = "${teal} %u";
+        icon = "web-browser";
+        categories = [ "Network" "WebBrowser" ];
+        mimeType = [ "text/html" "application/xhtml+xml" "x-scheme-handler/http" "x-scheme-handler/https" ];
+        actions = {
+          new-window = { name = "New Window"; exec = "${teal} --new-window"; };
+          private = { name = "New Private Window"; exec = "${teal} --private"; };
+        };
+      };
+
+      programs.zen-browser = {
+        enable = true;
+        profiles.default.settings = {
+          "toolkit.legacyUserProfileCustomizations.stylesheets" = false;
+          "zen.theme.content-element-separation" = 0;
+          "zen.view.experimental-no-window-controls" = true;
+          "zen.widget.linux.transparency" = false;
+          "browser.tabs.allow_transparent_browser" = true;
+          "browser.tabs.hoverPreview.enabled" = true;
+          # Default 2 (auto) only picks the portal when sandboxed; 1 forces it, so uploads get the portal picker.
+          "widget.use-xdg-desktop-portal.file-picker" = 1;
+        };
+      };
+
+      home.packages = with pkgs; [
+        helium
+        engrampa
+        imv
+        mpv
+        ffmpeg
+        imagemagick
+        telegram-desktop
+        discord
+        krita
+        photocraft
+        blender
+        spotify
+      ];
+
+      xdg.mimeApps.defaultApplications = {
+        "text/html" = browser;
+        "application/xhtml+xml" = browser;
+        "x-scheme-handler/http" = browser;
+        "x-scheme-handler/https" = browser;
+        "x-scheme-handler/about" = browser;
+        "x-scheme-handler/unknown" = browser;
+
+        "application/zip" = "engrampa.desktop";
+        "application/x-7z-compressed" = "engrampa.desktop";
+        "application/vnd.rar" = "engrampa.desktop";
+        "application/x-tar" = "engrampa.desktop";
+        "application/x-compressed-tar" = "engrampa.desktop";
+        "application/x-xz-compressed-tar" = "engrampa.desktop";
+
+        "image/png" = "imv-dir.desktop";
+        "image/jpeg" = "imv-dir.desktop";
+        "image/gif" = "imv-dir.desktop";
+        "image/webp" = "imv-dir.desktop";
+        "image/bmp" = "imv-dir.desktop";
+        "image/tiff" = "imv-dir.desktop";
+        "image/svg+xml" = "imv-dir.desktop";
+        "image/avif" = "imv-dir.desktop";
+        "image/heif" = "imv-dir.desktop";
+        "video/mp4" = "mpv.desktop";
+        "video/webm" = "mpv.desktop";
+        "video/x-matroska" = "mpv.desktop";
+        "video/quicktime" = "mpv.desktop";
+        "video/x-msvideo" = "mpv.desktop";
+        "video/mpeg" = "mpv.desktop";
       };
     };
-
-    home.packages = with pkgs; [
-      helium
-      engrampa
-      imv
-      mpv
-      ffmpeg
-      imagemagick
-      telegram-desktop
-      discord
-      krita
-      photocraft
-      blender
-      spotify
-    ];
-
-    xdg.mimeApps.defaultApplications = {
-      "text/html" = "zen-beta.desktop";
-      "application/xhtml+xml" = "zen-beta.desktop";
-      "x-scheme-handler/http" = "zen-beta.desktop";
-      "x-scheme-handler/https" = "zen-beta.desktop";
-      "x-scheme-handler/about" = "zen-beta.desktop";
-      "x-scheme-handler/unknown" = "zen-beta.desktop";
-
-      "application/zip" = "engrampa.desktop";
-      "application/x-7z-compressed" = "engrampa.desktop";
-      "application/vnd.rar" = "engrampa.desktop";
-      "application/x-tar" = "engrampa.desktop";
-      "application/x-compressed-tar" = "engrampa.desktop";
-      "application/x-xz-compressed-tar" = "engrampa.desktop";
-
-      "image/png" = "imv-dir.desktop";
-      "image/jpeg" = "imv-dir.desktop";
-      "image/gif" = "imv-dir.desktop";
-      "image/webp" = "imv-dir.desktop";
-      "image/bmp" = "imv-dir.desktop";
-      "image/tiff" = "imv-dir.desktop";
-      "image/svg+xml" = "imv-dir.desktop";
-      "image/avif" = "imv-dir.desktop";
-      "image/heif" = "imv-dir.desktop";
-      "video/mp4" = "mpv.desktop";
-      "video/webm" = "mpv.desktop";
-      "video/x-matroska" = "mpv.desktop";
-      "video/quicktime" = "mpv.desktop";
-      "video/x-msvideo" = "mpv.desktop";
-      "video/mpeg" = "mpv.desktop";
-    };
-  };
 }

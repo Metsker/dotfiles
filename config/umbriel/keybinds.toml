@@ -32,10 +32,10 @@
 
 "Mod+Return" = "spawn $TERMINAL"
 "Mod+Alt+Return" = "spawn $TERMINAL -e herdr"
-"Mod+Shift+Return" = "spawn zen-beta"
+"Mod+Shift+Return" = "spawn ~/dev/teal/build/teal"
 "Mod+Shift+S" = "spawn $TERMINAL --working-directory ~/dotfiles/ -e nvim modules/"
 "Mod+Shift+W" = "spawn $TERMINAL --working-directory ~/dotfiles/config/umbriel/ -e nvim ."
-"Mod+Shift+E" = "spawn ~/dev/minibrowser/build/minibrowser"
+"Mod+Shift+E" = "spawn zen-beta"
 "Mod+Shift+F" = "spawn $TERMINAL -e yazi"
 "Mod+Alt+Shift+F" = { action = "spawn luciole", repeat = false }
 "Mod+Space" = "spawn noctalia msg panel-toggle launcher"
