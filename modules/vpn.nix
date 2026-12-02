@@ -19,6 +19,17 @@
       "${pkgs.coreutils}/bin/ln -sfn ${pkgs.v2ray-domain-list-community}/share/v2ray/geosite.dat /var/lib/private/mihomo/geosite.dat"
     ];
 
+    # mihomo's own resolvectl call goes through polkit once and is lost when a rebuild restarts polkit and nscd with it.
+    systemd.services.mihomo.serviceConfig.ExecStartPost = "-+${pkgs.writeShellScript "mihomo-resolved" ''
+      for _ in {1..100}; do
+        [ -e /sys/class/net/mihomo ] && break
+        ${pkgs.coreutils}/bin/sleep 0.1
+      done
+      ${pkgs.systemd}/bin/resolvectl domain mihomo '~.'
+      ${pkgs.systemd}/bin/resolvectl default-route mihomo true
+      ${pkgs.systemd}/bin/resolvectl dns mihomo 198.18.0.2
+    ''}";
+
     # mihomo's TCP stack accepts flows on its tunnel device, and replies to its own sockets fail a strict reverse-path check.
     networking.firewall = {
       trustedInterfaces = [ "mihomo" ];
