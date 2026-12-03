@@ -4,7 +4,7 @@
 # The ones that carry real weight of their own live next door - vpn.nix, agents.nix,
 # webapps.nix, gaming.nix, and the file manager in files.nix.
 {
-  flake.modules.nixos.base = { pkgs, ... }: {
+  flake.modules.nixos.base = { pkgs, lib, ... }: {
     # openFirewall punches 53317 tcp+udp; the firewall is on by default, and without
     # that hole discovery finds nothing and an incoming transfer never connects.
     programs.localsend = {
@@ -20,9 +20,26 @@
       btop
     ];
 
-    nixpkgs.overlays = [
+    # mkBefore so pc's VA-API wrapper further down wraps the patched discord.
+    nixpkgs.overlays = lib.mkBefore [
       # Not in nixpkgs; pkgs.helium for both the browser below and webapps.nix.
       inputs.helium.overlays.default
+
+      # 1.0.171 finds its modules only through build_info.json's localModulesRoot; drop once NixOS/nixpkgs#596428 merges.
+      (final: prev: {
+        discord = prev.discord.override {
+          unwrappedDiscord = prev.discord.unwrappedDiscord.overrideAttrs (old: {
+            nativeBuildInputs = old.nativeBuildInputs ++ [ final.jq ];
+            postInstall = (old.postInstall or "") + ''
+              for app in $out/opt/*/; do
+                jq --arg root "''${app}modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
+                  "$app/resources/build_info.json" > build_info.json
+                install -m444 build_info.json "$app/resources/build_info.json"
+              done
+            '';
+          });
+        };
+      })
     ];
   };
 
