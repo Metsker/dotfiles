@@ -93,6 +93,7 @@ in
       home.packages = with pkgs; [
         monstar
         github-cli
+        glab
         ghgrab
         lazygit
         fastfetch
