@@ -54,10 +54,20 @@ else must be done and reported before it:
 
    Nothing matches `$self` when this session lives in another space, so every pane
    closes and step 4 has nothing left to do.
-2. `git worktree remove --force <path>` - drops the checkout and leaves the space
-   alone, so there is still a shell to run the rest in.
+2. `git worktree remove --force <path>` - drops the checkout and leaves the space open.
 3. `git branch -d <branch>` - `-d` refuses if unmerged, which is the check you want.
-4. `herdr workspace close <id>` - last, as a call of its own.
+4. `herdr workspace close <id>` - last.
+
+Send steps 2-4 as one call, chained, after the report:
+
+```bash
+git worktree remove --force <path> && git branch -d <branch> && herdr workspace close <id>
+```
+
+A session started in the worktree has the checkout as its project directory. Once step 2
+deletes it, a tool hook that needs that directory can refuse every later call
+(context-mode's does, with `NO_GIT_DIR`), so a step 4 sent on its own never runs. The
+`&&` also keeps the space open when `-d` refuses.
 
 `herdr worktree remove --workspace <id> --force` does the lot in one command, but it
 kills the panes at once, so the branch never gets deleted. Use it only when the branch
