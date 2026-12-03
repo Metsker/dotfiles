@@ -6,7 +6,13 @@
     boot.loader.efi.canTouchEfiVariables = true;
     boot.loader.timeout = 1;
 
-    # Boot to black: plymouth cannot hand the display to the compositor without a visible repaint.
+    # Draws the LUKS passphrase prompt; 90ec079 dropped it over NVIDIA handoff garbage on pc, retesting under umbriel.
+    boot.plymouth = {
+      enable = true;
+      theme = "seal_3";
+      themePackages = [ (pkgs.adi1090x-plymouth-themes.override { selected_themes = [ "seal_3" ]; }) ];
+    };
+
     boot.kernelParams = [ "quiet" ];
 
     # Console prints only emerg/alert/crit, so a fatal boot still says something.
