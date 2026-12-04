@@ -151,7 +151,8 @@ pull up. Adding another compositor means adding one file next to `umbriel.nix`.
   binary accepts.
 - **Per-host umbriel config.** Everything that names an output lives in
   `config/umbriel/hosts/<hostname>.toml`, included last by `config.toml` as `hosts/${HOSTNAME}.toml`:
-  the `[output.*]` sections, the workspace binds, `general.autostart` with the `at_startup` rules
+  the `[output.*]` sections, pc's `input.touch.map_to_output` for the HDMI panel's USB touchscreen
+  (wlroots applies the output's rotation itself), the workspace binds, `general.autostart` with the `at_startup` rules
   that place those apps. The default
   `layout.mode` lives there too, though it names no output: scrolling on both hosts for now. `HOSTNAME` is
   a session variable `umbriel.nix` sets from `networking.hostName`, so it reaches umbriel's

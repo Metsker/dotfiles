@@ -14,6 +14,10 @@ position = [2048, -700]
 workspaces = 9
 workspace_axis = "horizontal"
 
+# The HDMI panel's USB touchscreen; a desktop has no built-in panel, so unmapped it spans both outputs.
+[input.touch]
+map_to_output = "HDMI-A-1"
+
 [layout]
 mode = "scrolling"
 
