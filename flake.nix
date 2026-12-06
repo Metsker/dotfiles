@@ -45,6 +45,27 @@
       url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    agent-skills = {
+      url = "github:Kyure-A/agent-skills-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Skill repos for agent-skills, pinned here; `nix flake update <name>` bumps one.
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
+    pixijs-skills = {
+      url = "github:pixijs/pixijs-skills";
+      flake = false;
+    };
+    karpathy-skills = {
+      url = "github:forrestchang/andrej-karpathy-skills";
+      flake = false;
+    };
+    claude-plugins-official = {
+      url = "github:anthropics/claude-plugins-official";
+      flake = false;
+    };
   };
 
   # Dendritic: every .nix file under modules/ is a flake-parts module, imported automatically.

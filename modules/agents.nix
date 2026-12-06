@@ -128,11 +128,18 @@
         };
       });
 
-      # Linked one skill at a time, not as one directory, because other installers write into ~/.claude/skills too.
-      ownSkills = map
-        (name: lib.nameValuePair ".claude/skills/${name}" { source = dotfile "claude/skills/${name}"; })
+      # Own skills stay out-of-store links, so edits apply without a rebuild; one per skill, since
+      # terminal-browser and Claude's claude.ai sync write into the same folders.
+      ownSkills = lib.concatMap
+        (name: map
+          (dir: lib.nameValuePair "${dir}/${name}" { source = dotfile "skills/${name}"; })
+          [ ".claude/skills" ".agents/skills" ])
         (builtins.attrNames
-          (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ../config/claude/skills)));
+          (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ../config/skills)));
+
+      # The skills mattpocock's Claude plugin ships, taken from its own manifest.
+      mattpocockSkills = map (lib.removePrefix "./skills/")
+        (lib.importJSON "${inputs.mattpocock-skills}/.claude-plugin/plugin.json").skills;
 
       # Wrap claude so every launch loads the Nix-managed servers; merges with project .mcp.json.
       # =form is required: --mcp-config is variadic and the space form swallows the subcommand.
@@ -155,6 +162,38 @@
       };
     in
     {
+      imports = [ inputs.agent-skills.homeManagerModules.default ];
+
+      # Third-party skills, copied into the store from pinned inputs; own skills stay on ownSkills.
+      # ~/.agents/skills is the folder pi reads; Claude Code reads only its own.
+      programs.agent-skills = {
+        enable = true;
+        sources = {
+          mattpocock = { path = inputs.mattpocock-skills; subdir = "skills"; };
+          pixijs = { path = inputs.pixijs-skills; subdir = "skills"; };
+          karpathy = { path = inputs.karpathy-skills; subdir = "skills"; };
+          frontend-design = { path = inputs.claude-plugins-official; subdir = "plugins/frontend-design/skills"; };
+        };
+        skills.enableAll = [ "pixijs" "karpathy" "frontend-design" ];
+        # Explicit, so mattpocock's nested categories install flat, the way Claude Code looks for them.
+        skills.explicit = lib.listToAttrs
+          (map (path: lib.nameValuePair (baseNameOf path) { from = "mattpocock"; inherit path; })
+            (lib.remove "engineering/code-review" mattpocockSkills)) // {
+          # Renamed, since Claude Code bundles a /code-review of its own.
+          mattpocock-code-review = {
+            from = "mattpocock";
+            path = "engineering/code-review";
+            transform = { original, ... }:
+              builtins.replaceStrings [ "name: code-review\n" ] [ "name: mattpocock-code-review\n" ] original;
+          };
+        };
+        # link is per-file home.file links: the default rsync --delete would own the whole folder.
+        targets = {
+          claude = { enable = true; dest = ".claude/skills"; structure = "link"; };
+          agents = { enable = true; dest = ".agents/skills"; structure = "link"; };
+        };
+      };
+
       # ln -sf tolerates Claude Code overwriting settings.json at runtime; home.file would collide.
       home.activation.claudeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run mkdir -p "$HOME/.claude"

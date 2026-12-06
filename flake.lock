@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "agent-skills": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795905462,
+        "narHash": "sha256-oclABsy5ng/iVA4OHtdxQVVN2ooVNBniWINnybJDJd4=",
+        "owner": "Kyure-A",
+        "repo": "agent-skills-nix",
+        "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Kyure-A",
+        "repo": "agent-skills-nix",
+        "type": "github"
+      }
+    },
     "claude-code": {
       "inputs": {
         "nixpkgs": "nixpkgs",
@@ -16,6 +36,22 @@
       "original": {
         "owner": "sadjow",
         "repo": "claude-code-nix",
+        "type": "github"
+      }
+    },
+    "claude-plugins-official": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796524645,
+        "narHash": "sha256-tOHJLgjW4AgqivlT13hDw1wzhG7OmV64HdqlaiTSRNQ=",
+        "owner": "anthropics",
+        "repo": "claude-plugins-official",
+        "rev": "669039194fe272fe458c3c112cb6441b6dcc25a2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "repo": "claude-plugins-official",
         "type": "github"
       }
     },
@@ -176,6 +212,22 @@
         "type": "github"
       }
     },
+    "karpathy-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1776679504,
+        "narHash": "sha256-4z/wRdYH7UXRzF8RJU0sw8xbpx0BW/7CBv5sVEC2knY=",
+        "owner": "forrestchang",
+        "repo": "andrej-karpathy-skills",
+        "rev": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "forrestchang",
+        "repo": "andrej-karpathy-skills",
+        "type": "github"
+      }
+    },
     "luciole": {
       "inputs": {
         "nixpkgs": [
@@ -193,6 +245,22 @@
       "original": {
         "owner": "noctalia-dev",
         "repo": "luciole",
+        "type": "github"
+      }
+    },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796563800,
+        "narHash": "sha256-nfoE6Ln3GUQe/+L4xl2GcPo+1ARXD05MtlVMKDvfRm8=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "c31e1691f9d22911b0819d8bf8e4624fdf190a9f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
         "type": "github"
       }
     },
@@ -334,18 +402,39 @@
         "type": "github"
       }
     },
+    "pixijs-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794510390,
+        "narHash": "sha256-HGMCZd8sM/5cWuPU7mmsL8WoNjCIpGkFbgClVr0koMk=",
+        "owner": "pixijs",
+        "repo": "pixijs-skills",
+        "rev": "93784384269b1d8677fb2ae166c81d750cba4281",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pixijs",
+        "repo": "pixijs-skills",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
+        "agent-skills": "agent-skills",
         "claude-code": "claude-code",
+        "claude-plugins-official": "claude-plugins-official",
         "disko": "disko",
         "flake-parts": "flake-parts",
         "helium": "helium",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "karpathy-skills": "karpathy-skills",
         "luciole": "luciole",
+        "mattpocock-skills": "mattpocock-skills",
         "monstar": "monstar",
         "nixpkgs": "nixpkgs_3",
         "noctalia-greeter": "noctalia-greeter",
+        "pixijs-skills": "pixijs-skills",
         "umbriel": "umbriel",
         "zapret-rust": "zapret-rust",
         "zen-browser": "zen-browser"

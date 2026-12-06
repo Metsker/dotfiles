@@ -67,7 +67,7 @@ One file per domain, not per app - a new program joins the file its domain alrea
 | `apps.nix` | browser, media, chat, art, notes |
 | `files.nix` | the file manager (luciole) and its context-menu scripts |
 | `vpn.nix` | mihomo as the tunnel |
-| `agents.nix` | Claude Code, pi, opencode, and the MCP servers they share |
+| `agents.nix` | Claude Code, pi, opencode, and the MCP servers and skills they share |
 | `webapps.nix`, `gaming.nix` | each big enough to stand alone |
 
 Nesting is cosmetic - import-tree walks the whole tree, so `modules/hosts/` groups files without
@@ -190,6 +190,17 @@ pull up. Adding another compositor means adding one file next to `umbriel.nix`.
 `modules/agents.nix` owns Claude Code, pi and opencode. MCP servers are declared in one `writeText` JSON
 that both Claude and pi read; do not add servers to `~/.claude.json` or with `pi mcp add`.
 
+Skills go into two folders: `~/.claude/skills`, the only one Claude Code reads, and `~/.agents/skills`,
+which pi reads. Own skills live in `config/skills/` and are linked into both as out-of-store links, so
+an edit needs no rebuild. Third-party skills come through agent-skills-nix (`programs.agent-skills`):
+each skill repo is a `flake = false` input, so `nix flake update mattpocock-skills` bumps one, and its
+skills are store copies. Its targets use `structure = "link"`, per-file `home.file` links, because the
+default `rsync --delete` would claim the whole folder, which terminal-browser and Claude's claude.ai
+sync (`synced/`) write into too. mattpocock's skills are the list its Claude plugin manifest ships,
+installed flat; its `code-review` is renamed `mattpocock-code-review`, since Claude Code bundles a
+`/code-review`. A skill that ships as a Claude plugin with hooks or commands stays a plugin in
+`settings.json`.
+
 pi's tracked files live in `config/pi/` and are linked into `~/.pi/agent` one by one; `auth.json`,
 `sessions/` and the `npm/` tree its packages install into stay local. pi writes `settings.json` with a
 plain `writeFileSync`, which follows the out-of-store symlink. Its `mcp.json` is the shared store file
@@ -238,7 +249,7 @@ outside the repo.
 
 ## Conventions
 
-- Commit messages follow `config/claude/skills/writing-commit-messages/SKILL.md`: kernel style,
+- Commit messages follow `config/skills/writing-commit-messages/SKILL.md`: kernel style,
   `subsystem: imperative summary`, a body only when the subject leaves a question
   open, and **no `Co-Authored-By` or attribution trailer**
   (this repo's rule overrides the default).
