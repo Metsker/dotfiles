@@ -232,6 +232,15 @@ On first run it links that skill into `~/.claude/skills` and `~/.agents/skills` 
 in `config/herdr/config.toml` is herdr's default, spelled out because terminal-browser otherwise
 appends its own `[experimental]` copy through the symlink.
 
+The `after` mod queues work behind the current task rather than behind the current turn:
+`/after [--clear|--new|--compact] <task>` (no flag keeps the context) runs mid-turn, tells the model
+to call its `task_done` tool once the work is really finished, and on the next idle clears or
+compacts and submits the task. A queued slash command only waits for the turn to end, which a
+question or a pause for background agents also does. The note reaches the model as a
+`$.session.append` row, sent once whenever the head of the queue changes: it rides the next
+request, behind a tool result mid-turn or with the next prompt, and never enters prompt history.
+`--next` tracks turns itself because the session reads busy while a command runs.
+
 Telegram pings are off by default and toggled per session by the `notify` mod's two commands
 (both run mid-turn too): `/notify-session` pings every finished turn until it runs again, and
 `/notify-once` pings the next finished turn only, plus any permission prompt before it. Either

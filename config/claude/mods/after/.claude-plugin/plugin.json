@@ -1,0 +1,6 @@
+{
+  "name": "after",
+  "version": "0.1.0",
+  "description": "/after [--clear|--new|--compact] <task> starts a task once Claude reports the current one done, in a kept, cleared or compacted context",
+  "types": "./types/index.d.ts"
+}
