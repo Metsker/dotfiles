@@ -25,7 +25,7 @@
       # Not in nixpkgs; pkgs.helium for both the browser below and webapps.nix.
       inputs.helium.overlays.default
 
-      # 1.0.171 finds its modules only through build_info.json's localModulesRoot; drop once NixOS/nixpkgs#596428 merges.
+      # 1.0.171 finds its modules only through build_info.json's localModulesRoot; drop once nixos-unstable carries NixOS/nixpkgs#596428 (merged 2026-12-02).
       (final: prev: {
         discord = prev.discord.override {
           unwrappedDiscord = prev.discord.unwrappedDiscord.overrideAttrs (old: {
@@ -54,7 +54,7 @@
       });
 
       # Discord reads its VA surfaces without syncing, so nvidia-vaapi-driver 0.0.18 hands it stale
-      # frames and streams stutter; software decode here only. Drop once nixpkgs ships nvidia-vaapi-driver > 0.0.18 (#455 fix).
+      # frames and streams stutter; software decode here only. Drop after the next Discord update (#455 was fixed in Discord's Electron, not the driver).
       discord = final.symlinkJoin {
         name = "discord-${prev.discord.version}";
         paths = [ prev.discord ];
