@@ -106,6 +106,15 @@ in
       xdg.configFile.lazygit = { source = dotfile "lazygit"; recursive = true; };
       # config/nvim is a git submodule (github.com/Metsker/nvim).
       xdg.configFile.nvim = { source = dotfile "nvim"; recursive = true; };
+      # Russian dictionary for spelllang; nixpkgs neovim ships only en, and its on-demand download prompts.
+      xdg.dataFile."nvim/site/spell/ru.utf-8.spl".source = pkgs.fetchurl {
+        url = "https://ftp.nluug.nl/pub/vim/runtime/spell/ru.utf-8.spl";
+        sha256 = "0kf5vbk7lmwap1k4y4c1fm17myzbmjyzwz0arh5v6810ibbknbgb";
+      };
+      xdg.dataFile."nvim/site/spell/ru.utf-8.sug".source = pkgs.fetchurl {
+        url = "https://ftp.nluug.nl/pub/vim/runtime/spell/ru.utf-8.sug";
+        sha256 = "0frrdxhp37f8xi4wp6f2mxs07arbk3vqr038h3xmnpfqi8b8dgga";
+      };
 
       xdg.desktopEntries.nvim = {
         name = "Neovim";
