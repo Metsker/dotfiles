@@ -9,7 +9,7 @@ workspaces = 9
 [output.HDMI-A-1]
 mode = "1920x1080@60"
 scale = 1.0
-transform = "90"
+transform = "270"
 position = [2048, -700]
 workspaces = 9
 workspace_axis = "horizontal"
