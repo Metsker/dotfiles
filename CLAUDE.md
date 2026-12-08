@@ -67,6 +67,7 @@ One file per domain, not per app - a new program joins the file its domain alrea
 | `apps.nix` | browser, media, chat, art, notes |
 | `files.nix` | the file manager (luciole) and its context-menu scripts |
 | `vpn.nix` | mihomo as the tunnel |
+| `passwords.nix` | GPG, gpg-agent and its pinentry, pass with its extensions |
 | `agents.nix` | Claude Code, pi, opencode, and the MCP servers and skills they share |
 | `webapps.nix`, `gaming.nix` | each big enough to stand alone |
 
