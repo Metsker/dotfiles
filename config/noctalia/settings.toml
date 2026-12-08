@@ -395,6 +395,10 @@ enabled = true
 force = true
 temperature_night = 4500
 
+[notification]
+layer = "overlay"
+newest_on_edge = true
+
 [osd.kinds]
 keyboard_layout = false
 media = false
@@ -484,14 +488,14 @@ wallpaper_scheme = "m3-content"
     builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "kcolorscheme", "luciole", "umbriel" ]
     community_ids = [ "claude-code", "opencode", "pi-agent", "neovim", "prismlauncher", "herdr", "yazi" ]
 
-        [theme.templates.user.teal]
-        input_path = "/home/metsker/dev/teal/data/noctalia/colors.toml"
-        output_path = "~/.config/teal/colors.toml"
-
         [theme.templates.user.monstar]
         input_path = "/home/metsker/dotfiles/config/noctalia/templates/monstar"
         output_path = "~/.config/monstar/themes/noctalia"
         post_hook = "pkill -USR1 monstar 2>/dev/null || true"
+
+        [theme.templates.user.teal]
+        input_path = "/home/metsker/dev/teal/data/noctalia/colors.toml"
+        output_path = "~/.config/teal/colors.toml"
 
 [wallpaper]
 directory = "~/Pictures/Wallpapers"
@@ -614,7 +618,7 @@ show_condition = false
 show_temperature = false
 
 [widget.window]
-max_length = 24
+max_length = 16
 title_glyph = "tag"
 type = "metsker/window-info:window"
 
