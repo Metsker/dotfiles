@@ -14,14 +14,14 @@ in
 
     users.users.metsker.shell = pkgs.fish;
 
-    environment.systemPackages = with pkgs; [ foot neovim git ];
+    environment.systemPackages = with pkgs; [ alacritty neovim git ];
 
     environment.sessionVariables = {
       EDITOR = "nvim";
       VISUAL = "nvim";
       VPN = "mihomo";
-      # Anything that spawns a terminal reads this; noctalia's own discovery list ends
-      # at foot and never names monstar.
+      # Anything that spawns a terminal reads this; noctalia's own discovery list never
+      # names monstar.
       TERMINAL = terminal;
       # snacks.nvim gates kitty graphics on an XTVERSION naming kitty, ghostty or wezterm, and
       # monstar answers as itself; set for the session because `-e nvim` starts no shell.
@@ -101,7 +101,7 @@ in
       ];
 
       xdg.configFile.monstar = { source = dotfile "monstar"; recursive = true; };
-      xdg.configFile.foot = { source = dotfile "foot"; recursive = true; };
+      xdg.configFile.alacritty = { source = dotfile "alacritty"; recursive = true; };
       xdg.configFile.yazi = { source = dotfile "yazi"; recursive = true; };
       xdg.configFile.lazygit = { source = dotfile "lazygit"; recursive = true; };
       # config/nvim is a git submodule (github.com/Metsker/nvim).

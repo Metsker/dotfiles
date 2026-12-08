@@ -1,0 +1,11 @@
+[general]
+# Rendered by noctalia's alacritty template on every theme switch.
+import = ["~/.config/alacritty/themes/noctalia.toml"]
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font" }
+size = 15
+
+[window]
+padding = { x = 14, y = 14 }
+opacity = 0.95

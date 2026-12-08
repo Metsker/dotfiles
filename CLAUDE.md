@@ -62,7 +62,7 @@ One file per domain, not per app - a new program joins the file its domain alrea
 | `theming.nix` | GTK/Qt/cursor/icons, fonts |
 | `desktop/session.nix` | noctalia, greetd, portals, screencast, voxtype, the wayland tool scripts |
 | `desktop/umbriel.nix` | the compositor: umbriel |
-| `shell.nix` | fish, monstar, foot, yazi, neovim, git |
+| `shell.nix` | fish, monstar, alacritty, yazi, neovim, git |
 | `dev.nix` | toolchain, playwright browsers, herdr, remote host bootstrap |
 | `apps.nix` | browser, media, chat, art, notes |
 | `files.nix` | the file manager (luciole) and its context-menu scripts |
@@ -177,7 +177,7 @@ pull up. Adding another compositor means adding one file next to `umbriel.nix`.
   once, in a file-level `terminal` binding, and spends that on `$TERMINAL` in
   `environment.sessionVariables` - swapping terminals is that one edit.
   Both compositors' keybinds spawn `$TERMINAL`, which works because their `spawn`/`exec` go
-  through `sh`; noctalia reads it too, its own discovery list ending at foot. A desktop entry's `Exec` is never
+  through `sh`; noctalia reads it too, its own discovery list never naming monstar. A desktop entry's `Exec` is never
   shell-expanded, so entries needing a terminal set `Terminal=true` and let the launcher supply
   one instead of naming it. `SNACKS_GHOSTTY` is a session variable for the same reason: `-e nvim`
   starts no shell, and monstar answers the XTVERSION probe snacks.nvim gates on as itself, a name

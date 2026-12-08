@@ -481,7 +481,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "kcolorscheme", "luciole", "umbriel" ]
+    builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "kcolorscheme", "luciole", "umbriel" ]
     community_ids = [ "claude-code", "opencode", "pi-agent", "neovim", "prismlauncher", "herdr", "yazi" ]
 
         [theme.templates.user.teal]
