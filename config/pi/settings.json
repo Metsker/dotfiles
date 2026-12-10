@@ -1,6 +1,6 @@
 {
   "theme": "noctalia",
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.8.0",
   "defaultThinkingLevel": "high",
   "packages": [
     "npm:pi-subagents",
@@ -18,8 +18,8 @@
   "quietStartup": true,
   "collapseChangelog": false,
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.87.0",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-manage-todo-list\",\"scope\":\"user\"}": "0.4.0"
   }
 }
