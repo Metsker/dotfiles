@@ -36,28 +36,4 @@
       checkReversePath = "loose";
     };
   };
-
-  flake.modules.nixos.pc = { lib, pkgs, ... }:
-    let
-      stallmon = pkgs.writeShellApplication {
-        name = "dae-stallmon";
-        runtimeInputs = with pkgs; [ nftables iproute2 gawk curl coreutils findutils getent ];
-        text = builtins.readFile ../scripts/dae-stallmon.sh;
-      };
-    in
-    {
-      # Temporary: per-second tunnel counters in /var/log/dae-stallmon; drop once the hop silences are understood.
-      systemd.services.dae-stallmon = {
-        description = "Log per-second tunnel counters";
-        after = [ "mihomo.service" ];
-        wantedBy = [ "multi-user.target" ];
-        serviceConfig = {
-          ExecStart = lib.getExe stallmon;
-          ExecStopPost = "-${pkgs.nftables}/bin/nft delete table inet dae_stallmon";
-          LogsDirectory = "dae-stallmon";
-          Restart = "on-failure";
-          RestartSec = 10;
-        };
-      };
-    };
 }
