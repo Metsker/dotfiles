@@ -15,8 +15,6 @@
     environment.systemPackages = with pkgs; [
       unzip
       zip
-      p7zip # engrampa shells out to 7z for 7z/zip-with-password archives
-      unar # engrampa shells out to lsar/unar for rar
       btop
     ];
 
@@ -89,7 +87,6 @@
 
       home.packages = with pkgs; [
         helium
-        engrampa
         imv
         mpv
         ffmpeg
@@ -109,13 +106,6 @@
         "x-scheme-handler/https" = browser;
         "x-scheme-handler/about" = browser;
         "x-scheme-handler/unknown" = browser;
-
-        "application/zip" = "engrampa.desktop";
-        "application/x-7z-compressed" = "engrampa.desktop";
-        "application/vnd.rar" = "engrampa.desktop";
-        "application/x-tar" = "engrampa.desktop";
-        "application/x-compressed-tar" = "engrampa.desktop";
-        "application/x-xz-compressed-tar" = "engrampa.desktop";
 
         "image/png" = "imv-dir.desktop";
         "image/jpeg" = "imv-dir.desktop";

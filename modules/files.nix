@@ -10,7 +10,7 @@
     services.gvfs.enable = true;
   };
 
-  flake.modules.homeManager.metsker = { pkgs, ... }:
+  flake.modules.homeManager.metsker = { lib, pkgs, ... }:
     let
       extractAndTrash = pkgs.writeShellApplication {
         name = "extract-and-trash";
@@ -19,11 +19,28 @@
       };
     in
     {
-      home.packages = [ inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+      home.packages = [
+        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+        # Provides 7zz with RAR support on PATH for luciole's encrypted RAR handling.
+        pkgs._7zz-rar
+      ];
 
       # Luciole's Scripts submenu has no file-type filter, so this shows for every selection; a non-archive is reported, not touched.
       xdg.dataFile."luciole/scripts/Extract and trash archive".source = "${extractAndTrash}/bin/extract-and-trash";
 
-      xdg.mimeApps.defaultApplications."inode/directory" = "dev.noctalia.luciole.desktop";
+      xdg.mimeApps.defaultApplications = lib.genAttrs [
+        "inode/directory"
+        "application/zip"
+        "application/x-7z-compressed"
+        "application/vnd.rar"
+        "application/x-rar"
+        "application/x-rar-compressed"
+        "application/x-tar"
+        "application/x-compressed-tar"
+        "application/x-bzip2-compressed-tar"
+        "application/x-xz-compressed-tar"
+        "application/x-zstd-compressed-tar"
+      ]
+        (_: "dev.noctalia.luciole.desktop");
     };
 }
