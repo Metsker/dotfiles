@@ -18,7 +18,7 @@ end = [
     "media",
     "volume",
     "cpu",
-    "pill",
+    "usage",
     "bar",
     "battery",
     "network",
@@ -404,6 +404,12 @@ keyboard_layout = false
 media = false
 privacy = false
 
+[plugin_settings."ayagmar/headroom"]
+antigravity_models = "gemini"
+panel_placement = "floating"
+provider_claude = "off"
+provider_codex = "off"
+
 [plugin_settings."jrohland/claudecode"]
 popout_placement = "floating"
 
@@ -425,10 +431,10 @@ enabled = [
     "noctalia/timer",
     "metsker/voxtype",
     "metsker/nixos-update",
-    "jrohland/claudecode",
     "metsker/window-info",
     "metsker/osk",
-    "knyrps/nix-search"
+    "knyrps/nix-search",
+    "ayagmar/headroom"
 ]
 
     [[plugins.source]]
@@ -591,12 +597,6 @@ show_label = false
 [widget.notifications]
 enabled = false
 
-[widget.pill]
-pill_metric = "both"
-pill_style = "ring"
-ring_size = 18
-type = "jrohland/claudecode:pill"
-
 [widget.recorder]
 type = "noctalia/screen_recorder:recorder"
 
@@ -608,6 +608,10 @@ drawer = true
 glyph = "refresh"
 show_label = false
 type = "metsker/nixos-update:update"
+
+[widget.usage]
+bar_style = "ring"
+type = "ayagmar/headroom:usage"
 
 [widget.volume.actions]
 scroll_down = "volume-down 1"
