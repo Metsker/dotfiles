@@ -20,6 +20,7 @@
       opencode-latest = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
       pi-latest = inputs.pi-nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      instructions = dotfile "AGENTS.md";
       # Not in nixpkgs, but the npm package declares no dependencies at all - it ships its
       # own bundle - so the tarball plus a node wrapper is the entire build. Drop for
       # pkgs.chrome-devtools-mcp once NixOS/nixpkgs#586799 lands.
@@ -204,14 +205,16 @@
         run ln -sf "${dotfiles}/claude/settings.json" "$HOME/.claude/settings.json"
       '';
 
+      xdg.configFile."opencode/AGENTS.md".source = instructions;
+
       home.file = lib.listToAttrs ownSkills // {
-        ".claude/CLAUDE.md".source = dotfile "claude/CLAUDE.md";
+        ".claude/CLAUDE.md".source = instructions;
         ".claude/keybindings.json".source = dotfile "claude/keybindings.json";
 
         # pi writes settings.json through the link, so the out-of-store symlink survives its rewrites.
         ".pi/agent/settings.json".source = dotfile "pi/settings.json";
         ".pi/agent/keybindings.json".source = dotfile "pi/keybindings.json";
-        ".pi/agent/AGENTS.md".source = dotfile "pi/AGENTS.md";
+        ".pi/agent/AGENTS.md".source = instructions;
         ".pi/agent/extensions".source = dotfile "pi/extensions";
         # Read-only, so `pi mcp add` and /mcp's saved toggles fail - add servers to mcpConfig instead.
         ".pi/agent/mcp.json".source = mcpConfig;
