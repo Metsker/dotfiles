@@ -19,6 +19,7 @@
       # Built from the release tag rather than nixpkgs' copy, which trails by weeks.
       opencode-latest = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
+      pi-latest = inputs.pi-nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
       # Not in nixpkgs, but the npm package declares no dependencies at all - it ships its
       # own bundle - so the tarball plus a node wrapper is the entire build. Drop for
       # pkgs.chrome-devtools-mcp once NixOS/nixpkgs#586799 lands.
@@ -225,7 +226,7 @@
         chrome-devtools-mcp
         terminal-browser # the terminal-browser Claude plugin in settings.json runs it from PATH
 
-        pi-coding-agent
+        pi-latest
         opencode-latest
         antigravity-cli
       ];

@@ -436,6 +436,26 @@
         "type": "github"
       }
     },
+    "pi-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796851646,
+        "narHash": "sha256-Z4ZI1PW/nFSGiGJdwqL18Gx6L5NV1b/IGKup/pNM7CE=",
+        "owner": "sadjow",
+        "repo": "pi-nix",
+        "rev": "be18e04edebd6d3b70c2f70880b6d7ecc1ea1f3b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sadjow",
+        "repo": "pi-nix",
+        "type": "github"
+      }
+    },
     "pixijs-skills": {
       "flake": false,
       "locked": {
@@ -469,6 +489,7 @@
         "nixpkgs": "nixpkgs_3",
         "noctalia-greeter": "noctalia-greeter",
         "opencode": "opencode",
+        "pi-nix": "pi-nix",
         "pixijs-skills": "pixijs-skills",
         "umbriel": "umbriel",
         "zapret-rust": "zapret-rust",

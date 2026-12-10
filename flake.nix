@@ -38,6 +38,10 @@
     # Upstream's own flake: nixpkgs trails opencode releases by weeks, this builds the tag.
     # No nixpkgs.follows either: node_modules has a fixed-output hash made against its pin.
     opencode.url = "github:anomalyco/opencode";
+    pi-nix = {
+      url = "github:sadjow/pi-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Built from source (no binary cache), so follow our nixpkgs to share the Rust toolchain.
     zapret-rust = {
       url = "github:Sergeydigl3/zapret-discord-youtube-rust";
