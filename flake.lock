@@ -302,7 +302,7 @@
     "naersk": {
       "inputs": {
         "fenix": "fenix",
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_5"
       },
       "locked": {
         "lastModified": 1782220280,
@@ -368,6 +368,22 @@
     },
     "nixpkgs_4": {
       "locked": {
+        "lastModified": 1794840529,
+        "narHash": "sha256-ySrWnmZB5UsZTYGHHnBjllT05O5iFjElCRS+mabtfP0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e21fec321d73511849707a7585e4ea155ee4bf40",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_5": {
+      "locked": {
         "lastModified": 1752077645,
         "narHash": "sha256-HM791ZQtXV93xtCY+ZxG1REzhQenSQO020cu6rHtAPk=",
         "owner": "NixOS",
@@ -399,6 +415,24 @@
       "original": {
         "owner": "noctalia-dev",
         "repo": "noctalia-greeter",
+        "type": "github"
+      }
+    },
+    "opencode": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1796919551,
+        "narHash": "sha256-k/OazC5emvTyluRQp5gwhaLxXOyOx3dpN+y3+g0ympI=",
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "rev": "c9b55845035db9bf6ce6bd8dafafb86107c7c9f2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "opencode",
         "type": "github"
       }
     },
@@ -434,6 +468,7 @@
         "monstar": "monstar",
         "nixpkgs": "nixpkgs_3",
         "noctalia-greeter": "noctalia-greeter",
+        "opencode": "opencode",
         "pixijs-skills": "pixijs-skills",
         "umbriel": "umbriel",
         "zapret-rust": "zapret-rust",

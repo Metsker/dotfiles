@@ -35,6 +35,9 @@
     monstar.url = "github:Metsker/monstar-nix";
     # No nixpkgs.follows: keep the flake's pin so the claude-code.cachix.org cache hits.
     claude-code.url = "github:sadjow/claude-code-nix";
+    # Upstream's own flake: nixpkgs trails opencode releases by weeks, this builds the tag.
+    # No nixpkgs.follows either: node_modules has a fixed-output hash made against its pin.
+    opencode.url = "github:anomalyco/opencode";
     # Built from source (no binary cache), so follow our nixpkgs to share the Rust toolchain.
     zapret-rust = {
       url = "github:Sergeydigl3/zapret-discord-youtube-rust";

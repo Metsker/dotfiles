@@ -16,6 +16,9 @@
       # sadjow/claude-code-nix: hourly-updated build, cached at claude-code.cachix.org.
       claude-code = inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
+      # Built from the release tag rather than nixpkgs' copy, which trails by weeks.
+      opencode-latest = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
       # Not in nixpkgs, but the npm package declares no dependencies at all - it ships its
       # own bundle - so the tarball plus a node wrapper is the entire build. Drop for
       # pkgs.chrome-devtools-mcp once NixOS/nixpkgs#586799 lands.
@@ -223,7 +226,7 @@
         terminal-browser # the terminal-browser Claude plugin in settings.json runs it from PATH
 
         pi-coding-agent
-        opencode
+        opencode-latest
       ];
 
       programs.fish.shellAliases.c = "claude";
