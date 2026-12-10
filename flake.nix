@@ -26,28 +26,26 @@
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # No nixpkgs.follows: match monstar-nix's pinned nixpkgs so the cache hits.
+    # No nixpkgs.follows so monstar.cachix.org hits.
     monstar.url = "github:Metsker/monstar-nix";
-    # No nixpkgs.follows: keep the flake's pin so the claude-code.cachix.org cache hits.
+    # No nixpkgs.follows so claude-code.cachix.org hits.
     claude-code.url = "github:sadjow/claude-code-nix";
-    # Upstream's own flake: nixpkgs trails opencode releases by weeks, this builds the tag.
-    # No nixpkgs.follows either: node_modules has a fixed-output hash made against its pin.
+    # No nixpkgs.follows: node_modules FOD hash is tied to upstream's pin.
     opencode.url = "github:anomalyco/opencode";
     pi-nix = {
       url = "github:sadjow/pi-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Built from source (no binary cache), so follow our nixpkgs to share the Rust toolchain.
     zapret-rust = {
       url = "github:Sergeydigl3/zapret-discord-youtube-rust";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # No binary cache either, so it follows our nixpkgs too.
     luciole = {
       url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -56,7 +54,6 @@
       url = "github:Kyure-A/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Skill repos for agent-skills, pinned here; `nix flake update <name>` bumps one.
     mattpocock-skills = {
       url = "github:mattpocock/skills";
       flake = false;
@@ -75,6 +72,5 @@
     };
   };
 
-  # Dendritic: every .nix file under modules/ is a flake-parts module, imported automatically.
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

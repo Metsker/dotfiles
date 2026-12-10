@@ -4,7 +4,7 @@
   flake.modules.nixos.t490 = { pkgs, ... }: {
     imports = [ ./_t490-hardware.nix inputs.disko.nixosModules.disko ];
 
-    # nixos-anywhere formats this layout; the LUKS passphrase is read from passwordFile only at install time.
+    # Layout for nixos-anywhere; passwordFile is only read at install time.
     disko.devices.disk.main = {
       type = "disk";
       device = "/dev/nvme0n1";
@@ -39,21 +39,17 @@
       };
     };
 
-    # No swap partition: zram covers memory pressure without a second LUKS container.
     zramSwap.enable = true;
 
     networking.hostName = "t490";
 
-    # VA-API on the UHD 620 needs the iHD driver; Mesa alone gives no hardware video decode.
+    # iHD VA-API driver for UHD 620 hardware video decode.
     hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
 
-    # The embedded controller drops the CPU's power limit under load; throttled keeps resetting it.
+    # Override ThinkPad EC power throttling under load.
     services.throttled.enable = true;
 
-    # Noctalia's power profile switch talks to power-profiles-daemon over D-Bus.
     services.power-profiles-daemon.enable = true;
-
-    # ThinkPad BIOS and Thunderbolt firmware ship through LVFS, so updates need no Windows.
     services.fwupd.enable = true;
   };
 

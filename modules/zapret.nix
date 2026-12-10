@@ -1,10 +1,10 @@
 { inputs, ... }:
 
 {
-  # Zapret-Rust DPI bypass, TUI only - enable the flake's services.zapret-rust once autotune picks a strategy.
+  # TUI only; enable services.zapret-rust once autotune picks a strategy.
   flake.modules.nixos.base = { pkgs, ... }:
     let
-      # The binary's own pkexec re-exec skips this wrapper and wipes its env, so elevate here first.
+      # Elevate first so internal pkexec doesn't wipe the wrapper's env.
       zapret-rust = inputs.zapret-rust.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
         (_: {
           postInstall = ''

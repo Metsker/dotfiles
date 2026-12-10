@@ -1,12 +1,10 @@
 {
-  # Boot, nix, locale, networking - the plumbing that has nothing to do with any app.
   flake.modules.nixos.base = { pkgs, ... }: {
     boot.loader.systemd-boot.enable = true;
     boot.loader.systemd-boot.configurationLimit = 5;
     boot.loader.efi.canTouchEfiVariables = true;
     boot.loader.timeout = 1;
 
-    # Draws the LUKS passphrase prompt; 90ec079 dropped it over NVIDIA handoff garbage on pc, retesting under umbriel.
     boot.plymouth = {
       enable = true;
       theme = "seal_3";
@@ -14,11 +12,7 @@
     };
 
     boot.kernelParams = [ "quiet" ];
-
-    # Console prints only emerg/alert/crit, so a fatal boot still says something.
     boot.consoleLogLevel = 3;
-
-    # boot.kernelPackages = pkgs.linuxPackages_latest;
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
     nix.settings.auto-optimise-store = true;
@@ -57,11 +51,6 @@
     programs.ssh.startAgent = true;
 
     system.stateVersion = "26.05";
-
-    # system.autoUpgrade = {
-    #   enable = true;
-    #   dates = "weekly";
-    # };
   };
 
   flake.modules.homeManager.metsker = {

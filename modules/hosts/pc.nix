@@ -10,17 +10,17 @@
 
     services.xserver.videoDrivers = [ "nvidia" ];
 
-    # Let i2c_piix4 claim the SMBus region ACPI reserves, so OpenRGB can see RAM RGB/SPD over SMBus.
+    # Let i2c_piix4 claim ACPI-reserved SMBus for OpenRGB and it87.
     boot.kernelParams = [ "acpi_enforce_resources=lax" ];
 
     hardware.nvidia = {
       modesetting.enable = true;
-      # Blackwell (the RTX 5060) runs only on the open kernel modules.
+      # RTX 5060 (Blackwell) requires the open kernel modules.
       open = true;
       package = config.boot.kernelPackages.nvidiaPackages.latest;
     };
 
-    # glvnd would also load Mesa's EGL, useless without another GPU; skipping it starts EGL apps ~25 ms sooner.
+    # Skip Mesa EGL probe on single-GPU NVIDIA (~25 ms faster startup).
     environment.sessionVariables.__EGL_VENDOR_LIBRARY_FILENAMES = "/run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json";
   };
 

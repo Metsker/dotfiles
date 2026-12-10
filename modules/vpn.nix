@@ -1,25 +1,24 @@
 {
-  # The VPN: mihomo routes every flow through its TUN device and picks the path by rule.
   flake.modules.nixos.base = { pkgs, ... }: {
-    # The config holds the node's password, so it stays outside git and the store.
+    # Kept out of git/store because it holds the node password.
     services.mihomo = {
       enable = true;
       configFile = "/home/metsker/dotfiles/config/mihomo/config.yaml";
       tunMode = true;
-      # The PROCESS-NAME rule has to see other users' processes.
+      # Needed for PROCESS-NAME rules across users.
       processesInfo = true;
     };
 
-    # The GUI alone fails with "error 103: Background service is not running"; the module adds its root daemon.
+    # Module adds the root daemon the GUI requires.
     programs.amnezia-vpn.enable = true;
 
-    # mihomo looks for rule data only in its state directory, so the v2fly files are linked there.
+    # mihomo only reads geoip/geosite from its state dir.
     systemd.services.mihomo.serviceConfig.ExecStartPre = [
       "${pkgs.coreutils}/bin/ln -sfn ${pkgs.v2ray-geoip}/share/v2ray/geoip.dat /var/lib/private/mihomo/geoip.dat"
       "${pkgs.coreutils}/bin/ln -sfn ${pkgs.v2ray-domain-list-community}/share/v2ray/geosite.dat /var/lib/private/mihomo/geosite.dat"
     ];
 
-    # mihomo's own resolvectl call goes through polkit once and is lost when a rebuild restarts polkit and nscd with it.
+    # Reapply resolved routing; mihomo's polkit call doesn't survive restarts.
     systemd.services.mihomo.serviceConfig.ExecStartPost = "-+${pkgs.writeShellScript "mihomo-resolved" ''
       for _ in {1..100}; do
         [ -e /sys/class/net/mihomo ] && break
@@ -30,7 +29,7 @@
       ${pkgs.systemd}/bin/resolvectl dns mihomo 198.18.0.2
     ''}";
 
-    # mihomo's TCP stack accepts flows on its tunnel device, and replies to its own sockets fail a strict reverse-path check.
+    # TUN replies fail strict reverse-path checks.
     networking.firewall = {
       trustedInterfaces = [ "mihomo" ];
       checkReversePath = "loose";

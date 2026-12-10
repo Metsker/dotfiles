@@ -1,14 +1,5 @@
 { inputs, ... }:
 
-# The compositor: umbriel. noctalia is the shell whatever the compositor, so it lives in
-# session.nix; this file holds only what umbriel itself needs.
-#
-# Umbriel is noctalia's own compositor, so the pairing needs no glue: its example config already
-# carries noctalia's window and layer rules, and noctalia renders a palette into
-# ~/.config/umbriel/noctalia.toml, which config.toml includes.
-#
-# start-umbriel runs umbriel.service, which brings up umbriel-session.target and
-# graphical-session.target behind it. Boot autologins into it, which session.nix sets up.
 {
   flake.modules.nixos.base = { config, pkgs, ... }: {
     imports = [ inputs.umbriel.nixosModules.default ];
@@ -16,20 +7,17 @@
     programs.umbriel.enable = true;
     programs.umbriel.package = pkgs.umbriel;
 
-    # config.toml includes hosts/$HOSTNAME.toml, which holds every setting that names an output.
+    # Included by config.toml as hosts/$HOSTNAME.toml.
     environment.sessionVariables.HOSTNAME = config.networking.hostName;
 
-    # Exposes the flake input under pkgs so the shared tool wrappers can list it in runtimeInputs.
+    # Expose pkgs.umbriel for script runtimeInputs.
     nixpkgs.overlays = [ inputs.umbriel.overlays.default ];
 
-    # Merges into the module's own default of [ "umbriel" "gtk" ]; umbriel's portal handles the
-    # screencast side, so this is the only key worth overriding.
+    # Keep umbriel's screencast portal; use luciole for file dialogs.
     xdg.portal.config.umbriel."org.freedesktop.impl.portal.FileChooser" = "luciole";
   };
 
   flake.modules.homeManager.metsker = { dotfile, ... }: {
-    # A whole directory, not `recursive`: `recursive` copies each file into the store, and noctalia's
-    # theme template writes noctalia.toml into this directory, which config.toml then includes.
     xdg.configFile.umbriel.source = dotfile "umbriel";
     xdg.configFile.xdg-desktop-portal-umbriel.source = dotfile "xdg-desktop-portal-umbriel";
   };

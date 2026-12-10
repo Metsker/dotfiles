@@ -1,8 +1,6 @@
 { inputs, ... }:
 
-# The text-mode half of the desktop: shell, terminal, editor, file manager, git.
 let
-  # The only place the terminal is named; $TERMINAL covers anything that spawns one through a shell.
   terminal = "monstar";
 in
 {
@@ -20,15 +18,12 @@ in
       EDITOR = "nvim";
       VISUAL = "nvim";
       VPN = "mihomo";
-      # Anything that spawns a terminal reads this; noctalia's own discovery list never
-      # names monstar.
+      # Read by launchers and scripts; noctalia doesn't auto-detect monstar.
       TERMINAL = terminal;
-      # snacks.nvim gates kitty graphics on an XTVERSION naming kitty, ghostty or wezterm, and
-      # monstar answers as itself; set for the session because `-e nvim` starts no shell.
+      # Force kitty graphics in snacks.nvim (doesn't recognize monstar's XTVERSION).
       SNACKS_GHOSTTY = "1";
     };
 
-    # No nixpkgs.follows on the input, so this cache actually hits.
     nix.settings = {
       extra-substituters = [ "https://monstar.cachix.org" ];
       extra-trusted-public-keys = [ "monstar.cachix.org-1:75M9ke+wZlmUcNsXpDae9793qhdRgtlNUEu/mW7u20c=" ];
@@ -65,10 +60,7 @@ in
         options = [ "--cmd cd" ];
       };
 
-      programs.yazi = {
-        enable = true;
-        # enableFishIntegration = true;
-      };
+      programs.yazi.enable = true;
 
       programs.git = {
         enable = true;
@@ -100,13 +92,12 @@ in
         dua
       ];
 
-      xdg.configFile.monstar = { source = dotfile "monstar"; recursive = true; };
-      xdg.configFile.alacritty = { source = dotfile "alacritty"; recursive = true; };
-      xdg.configFile.yazi = { source = dotfile "yazi"; recursive = true; };
-      xdg.configFile.lazygit = { source = dotfile "lazygit"; recursive = true; };
-      # config/nvim is a git submodule (github.com/Metsker/nvim).
-      xdg.configFile.nvim = { source = dotfile "nvim"; recursive = true; };
-      # Russian dictionary for spelllang; nixpkgs neovim ships only en, and its on-demand download prompts.
+      xdg.configFile.monstar.source = dotfile "monstar";
+      xdg.configFile.alacritty.source = dotfile "alacritty";
+      xdg.configFile.yazi.source = dotfile "yazi";
+      xdg.configFile.lazygit.source = dotfile "lazygit";
+      xdg.configFile.nvim.source = dotfile "nvim";
+      # Russian spell dictionary (nixpkgs neovim ships en only).
       xdg.dataFile."nvim/site/spell/ru.utf-8.spl".source = pkgs.fetchurl {
         url = "https://ftp.nluug.nl/pub/vim/runtime/spell/ru.utf-8.spl";
         sha256 = "0kf5vbk7lmwap1k4y4c1fm17myzbmjyzwz0arh5v6810ibbknbgb";
@@ -120,7 +111,7 @@ in
         name = "Neovim";
         genericName = "Text Editor";
         exec = "nvim %F";
-        # The launcher supplies the terminal through $TERMINAL; a desktop Exec is not shell-expanded, so it cannot go here.
+        # Desktop Exec isn't shell-expanded, so let the launcher pick $TERMINAL.
         terminal = true;
         type = "Application";
         icon = "nvim";
@@ -130,7 +121,7 @@ in
 
       xdg.desktopEntries.disk-usage = {
         name = "Disk Usage";
-        # Names the terminal rather than setting terminal = true: only an app-id lets the compositors float it.
+        # Name terminal directly to set --app-id for float rules.
         exec = "${terminal} --app-id dua -e dua i /";
         type = "Application";
         icon = "disk-usage-analyzer";

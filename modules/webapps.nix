@@ -1,14 +1,8 @@
 {
-  # Declarative browser web apps: each becomes a standalone helium --app window.
-  # Helium keeps Chromium's chrome-<host>__<path>-Default app-id, which window rules match on.
   flake.modules.homeManager.metsker = { config, lib, pkgs, ... }:
     let
       iconDir = "${config.xdg.dataHome}/icons/webapps";
 
-      # Web apps keyed by id (desktop entry name, icon filename).
-      #   icon    = local path or theme name; set = no download.
-      #   iconUrl = source to fetch; needed for self-hosted/auth-gated domains a
-      #             favicon service can't reach (see https://dashboardicons.com).
       apps = {
         tldraw = {
           url = "https://tldraw.com/";
@@ -22,31 +16,22 @@
           url = "https://notes.metsker.dev/gamedev";
           name = "Gamedev";
         };
-        # youtube-music = {
-        #   url = "https://music.youtube.com/";
-        #   name = "YouTube Music";
-        # };
-        # soundcloud = {
-        #   url = "https://soundcloud.com/";
-        #   name = "SoundCloud";
-        # };
       };
 
-      # Icon source per app: explicit iconUrl wins, else best-effort favicon.
       iconSrc = app:
         if app ? iconUrl then app.iconUrl
         else "https://www.google.com/s2/favicons?domain=${app.url}&sz=128";
 
-      # The window's app id: Chromium joins host and path with "_" and then turns every "/" into "_" too.
+      # Chromium app_id: chrome-<host>__<path with / as _>-Default.
       appId = url:
         let
           rest = lib.removePrefix "https://" url;
           host = builtins.head (lib.splitString "/" rest);
+          path = lib.removePrefix "/" (lib.removePrefix host rest);
         in
-        "chrome-${host}__${lib.replaceStrings [ "/" ] [ "_" ] (lib.removePrefix "${host}/" rest)}-Default";
+        "chrome-${host}__${lib.replaceStrings [ "/" ] [ "_" ] path}-Default";
     in
     {
-      # Launches URLs as standalone helium --app windows, in the main Helium profile.
       home.packages = [
         (pkgs.writeShellApplication {
           name = "webapp";
@@ -60,14 +45,12 @@
           name = app.name or id;
           exec = "webapp ${app.url}";
           icon = app.icon or "${iconDir}/${id}.png";
-          # Without it nothing ties the window to this entry, so a window's icon lookup misses and walks every theme dir.
+          # Matches the window to this entry so icon lookup doesn't miss.
           settings.StartupWMClass = appId app.url;
         })
         apps;
 
-      # Icons can't be fetched in pure Nix (fetchers need a pinned hash), so grab
-      # them at activation time. Cached: only downloads a missing icon.
-      # To refresh after changing url/iconUrl, delete its .png and re-switch.
+      # Fetch missing icons at activation (delete .png to refresh).
       home.activation.webappIcons = lib.hm.dag.entryAfter [ "writeBoundary" ] (
         lib.concatStringsSep "\n" (lib.mapAttrsToList
           (id: app: lib.optionalString (!(app ? icon)) ''

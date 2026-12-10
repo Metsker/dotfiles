@@ -21,9 +21,6 @@
       '';
     in
     {
-      home.file.".local/share/fonts/JetBrainsMono".source =
-        "${pkgs.nerd-fonts.jetbrains-mono}/share/fonts/truetype/NerdFonts/JetBrainsMono";
-
       home.pointerCursor = {
         enable = true;
         name = "Adwaita";

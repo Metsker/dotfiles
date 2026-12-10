@@ -1,12 +1,9 @@
 { inputs, ... }:
 
 {
-  # The file manager: luciole.
-  flake.modules.nixos.base = { pkgs, ... }: {
-    # GVfs's volume monitor mounts removable drives through udisks2, which only Plasma and GNOME switch on themselves.
+  flake.modules.nixos.base = {
+    # Needed by luciole for removable drives, Trash, and remote folders.
     services.udisks2.enable = true;
-
-    # Luciole's Trash and remote folders go through GIO, which finds them only with GVfs running.
     services.gvfs.enable = true;
   };
 
@@ -25,7 +22,6 @@
         pkgs._7zz-rar
       ];
 
-      # Luciole's Scripts submenu has no file-type filter, so this shows for every selection; a non-archive is reported, not touched.
       xdg.dataFile."luciole/scripts/Extract and trash archive".source = "${extractAndTrash}/bin/extract-and-trash";
 
       xdg.mimeApps.defaultApplications = lib.genAttrs [
