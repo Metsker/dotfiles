@@ -227,6 +227,7 @@
 
         pi-coding-agent
         opencode-latest
+        antigravity-cli
       ];
 
       programs.fish.shellAliases.c = "claude";
