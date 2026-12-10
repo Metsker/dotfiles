@@ -231,7 +231,6 @@
 
         pi-latest
         opencode-latest
-        antigravity-cli
       ];
 
       programs.fish.shellAliases.c = "claude";
