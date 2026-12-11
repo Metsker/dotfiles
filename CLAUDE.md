@@ -68,7 +68,7 @@ One file per domain, not per app - a new program joins the file its domain alrea
 | `files.nix` | the file manager (luciole) and its context-menu scripts |
 | `vpn.nix` | mihomo as the tunnel |
 | `passwords.nix` | GPG, gpg-agent and its pinentry, pass with its extensions |
-| `agents.nix` | Claude Code, pi, opencode, and the MCP servers and skills they share |
+| `agents.nix` | Claude Code, pi, opencode, antigravity-cli, and the MCP servers and skills they share |
 | `webapps.nix`, `gaming.nix` | each big enough to stand alone |
 
 Nesting is cosmetic - import-tree walks the whole tree, so `modules/hosts/` groups files without
@@ -188,8 +188,8 @@ pull up. Adding another compositor means adding one file next to `umbriel.nix`.
 
 ## Coding agents
 
-`modules/agents.nix` owns Claude Code, pi and opencode. MCP servers are declared in one `writeText` JSON
-that both Claude and pi read; do not add servers to `~/.claude.json` or with `pi mcp add`.
+`modules/agents.nix` owns Claude Code, pi, opencode and antigravity-cli. MCP servers are declared in one `writeText` JSON
+that Claude, pi and antigravity read; do not add servers to `~/.claude.json` or with `pi mcp add` / `agy mcp add`.
 
 Skills go into two folders: `~/.claude/skills`, the only one Claude Code reads, and `~/.agents/skills`,
 which pi reads. Own skills live in `config/skills/` and are linked into both as out-of-store links, so

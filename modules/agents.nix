@@ -185,6 +185,12 @@
         ".claude/CLAUDE.md".source = instructions;
         ".claude/keybindings.json".source = dotfile "claude/keybindings.json";
 
+        ".gemini/settings.json".source = dotfile "gemini/settings.json";
+        ".gemini/AGENTS.md".source = instructions;
+        ".gemini/config/AGENTS.md".source = instructions;
+        # Read-only store link; edit mcpConfig instead of `agy mcp add`.
+        ".gemini/config/mcp_config.json".source = mcpConfig;
+
         ".pi/agent/settings.json".source = dotfile "pi/settings.json";
         ".pi/agent/keybindings.json".source = dotfile "pi/keybindings.json";
         ".pi/agent/AGENTS.md".source = instructions;
@@ -207,6 +213,7 @@
       programs.fish.shellAliases = {
         c = "claude";
         o = "opencode";
+        a = "agy";
       };
     };
 }
