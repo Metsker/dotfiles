@@ -122,10 +122,11 @@
         };
       };
 
-      # ln -sf survives Claude Code rewriting settings.json at runtime.
-      home.activation.claudeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run mkdir -p "$HOME/.claude"
+      # ln -sf survives Claude Code and OpenCode atomically rewriting config at runtime.
+      home.activation.agentRuntimeConfigs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run mkdir -p "$HOME/.claude" "$HOME/.config/opencode"
         run ln -sf "${dotfiles}/claude/settings.json" "$HOME/.claude/settings.json"
+        run ln -sf "${dotfiles}/opencode/opencode.json" "$HOME/.config/opencode/opencode.json"
       '';
 
       xdg.configFile."opencode/AGENTS.md".source = instructions;
