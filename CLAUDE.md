@@ -196,8 +196,8 @@ which pi reads. Own skills live in `config/skills/` and are linked into both as 
 an edit needs no rebuild. Third-party skills come through agent-skills-nix (`programs.agent-skills`):
 each skill repo is a `flake = false` input, so `nix flake update mattpocock-skills` bumps one, and its
 skills are store copies. Its targets use `structure = "link"`, per-file `home.file` links, because the
-default `rsync --delete` would claim the whole folder, which terminal-browser and Claude's claude.ai
-sync (`synced/`) write into too. mattpocock's skills are the list its Claude plugin manifest ships,
+default `rsync --delete` would claim the whole folder, which Claude's claude.ai
+sync (`synced/`) writes into too. mattpocock's skills are the list its Claude plugin manifest ships,
 installed flat; its `code-review` is renamed `mattpocock-code-review`, since Claude Code bundles a
 `/code-review`. A skill that ships as a Claude plugin with hooks or commands stays a plugin in
 `settings.json`.
@@ -222,16 +222,6 @@ converting non-PNG files with `magick` from PATH; its `cellAspect` option (`plug
 terminal cell's height over width, since the mod API exposes no cell size. Claude Code only enables
 those graphics when the terminal answers XTVERSION as kitty 0.28+ or Ghostty, which herdr does not,
 so the same `env` sets `CLAUDE_CODE_FORCE_TERMINAL_IMAGES=1`.
-
-**terminal-browser** is Chromium drawn over kitty graphics. Its CLI is the release tarball patched in
-`agents.nix` (not in nixpkgs; bump version + hash there, `terminal-browser upgrade` cannot work here),
-and its Claude plugin (`/browser`, plus an open/close tool for the model via `agentTool`) comes from
-the `terminal-browser` marketplace in `settings.json`, running the CLI from PATH. The plugin's pane
-gets mouse input in cells, so clicks can land a row off; `terminal-browser open --split right` opens
-a herdr split with exact clicks instead, and is what its auto-linked `terminal-browser` skill uses.
-On first run it links that skill into `~/.claude/skills` and `~/.agents/skills` itself. `kitty_graphics = true`
-in `config/herdr/config.toml` is herdr's default, spelled out because terminal-browser otherwise
-appends its own `[experimental]` copy through the symlink.
 
 The `after` mod queues work behind the current task rather than behind the current turn:
 `/after [--clear|--new|--compact] <task>` (no flag keeps the context) runs mid-turn, tells the model

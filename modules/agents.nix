@@ -35,62 +35,6 @@
         '';
       });
 
-      # Patched release tarball; bump version + hash here instead of self-updating.
-      terminal-browser = pkgs.stdenv.mkDerivation (finalAttrs: {
-        pname = "terminal-browser";
-        version = "0.16.3";
-        src = pkgs.fetchurl {
-          url = "https://terminal-browser.sh/install/dl/stable/v${finalAttrs.version}/terminal-browser-linux-x64.tar.gz";
-          hash = "sha256-tmGZ9H7BiwCkdCPMgJXcBomOrtDE8keiUs/OdjiOoVE=";
-        };
-        nativeBuildInputs = with pkgs; [ autoPatchelfHook makeWrapper wrapGAppsHook3 ];
-        buildInputs = with pkgs; [
-          alsa-lib
-          at-spi2-atk
-          cairo
-          cups
-          dbus
-          expat
-          gdk-pixbuf
-          glib
-          gtk3
-          nss
-          nspr
-          pango
-          systemd
-          libdrm
-          libgbm
-          libxkbcommon
-          libxshmfence
-          stdenv.cc.cc.lib
-          libx11
-          libxcb
-          libxcomposite
-          libxdamage
-          libxext
-          libxfixes
-          libxrandr
-        ];
-        # Dlopened by Chromium, invisible to autoPatchelf.
-        appendRunpaths = [
-          (lib.makeLibraryPath (with pkgs; [ libGL vulkan-loader libnotify pipewire libpulseaudio libsecret pciutils ]))
-        ];
-        dontBuild = true;
-        dontWrapGApps = true;
-        installPhase = ''
-          runHook preInstall
-          mkdir -p $out/libexec/terminal-browser
-          cp -r . $out/libexec/terminal-browser/
-          ln -sf ${lib.getLib pkgs.vulkan-loader}/lib/libvulkan.so.1 $out/libexec/terminal-browser/electron/libvulkan.so.1
-          runHook postInstall
-        '';
-        preFixup = ''
-          makeWrapper $out/libexec/terminal-browser/bin/terminal-browser $out/bin/terminal-browser \
-            "''${gappsWrapperArgs[@]}" \
-            --set TERMINAL_BROWSER_NO_TELEMETRY 1
-        '';
-      });
-
       mcpConfig = pkgs.writeText "mcp.json" (builtins.toJSON {
         mcpServers = {
           # --isolated keeps profile out of store; fixed viewport for consistent screenshots.
@@ -203,7 +147,6 @@
         claude
         claude-notify
         offscreen
-        terminal-browser
 
         pi-latest
         opencode-latest

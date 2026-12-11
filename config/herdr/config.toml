@@ -18,8 +18,6 @@ description = "herdr-plus: quick actions"
 
 [terminal]
 new_cwd = "follow"
-# The default, spelled out: terminal-browser greps for this line and otherwise appends its own through the symlink.
-kitty_graphics = true
 
 [ui.sound]
 enabled = false
