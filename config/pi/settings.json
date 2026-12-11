@@ -4,10 +4,11 @@
   "defaultThinkingLevel": "high",
   "packages": [
     "npm:pi-subagents",
-    "npm:pi-ask-user",
     "npm:pi-web-access",
-    "npm:pi-manage-todo-list",
-    "npm:pi-btw"
+    "npm:pi-memory",
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@juicesharp/rpiv-todo",
+    "npm:@juicesharp/rpiv-btw"
   ],
   "extensions": [
     "extensions/raw-paste.ts"
@@ -20,11 +21,35 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:pi-manage-todo-list\",\"scope\":\"user\"}": "0.4.0"
+    "{\"source\":\"npm:pi-memory\",\"scope\":\"user\"}": "0.4.2"
   },
   "defaultProvider": "google-ai-ultra",
   "defaultModel": "gemini-4-neon",
   "modelThinkingLevels": {
     "google-ai-ultra/gemini-4-neon": "xhigh"
-  }
+  },
+  "subagents": {
+    "defaultInheritGlobalContext": true,
+    "agentOverrides": {
+      "claude-code": {
+        "disabled": true
+      },
+      "claude-code-writer": {
+        "disabled": true
+      },
+      "codex-exec": {
+        "disabled": true
+      },
+      "codex-exec-writer": {
+        "disabled": true
+      },
+      "cursor-agent": {
+        "disabled": true
+      },
+      "cursor-agent-writer": {
+        "disabled": true
+      }
+    }
+  },
+  "tuiMode": "fullscreen"
 }
