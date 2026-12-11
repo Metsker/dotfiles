@@ -18,8 +18,8 @@ end = [
     "media",
     "volume",
     "cpu",
-    "usage",
     "bar",
+    "usage",
     "battery",
     "network",
     "bluetooth",
@@ -614,7 +614,7 @@ show_label = false
 type = "metsker/nixos-update:update"
 
 [widget.usage]
-bar_style = "ring"
+bar_style = "value"
 type = "ayagmar/headroom:usage"
 
 [widget.volume.actions]
