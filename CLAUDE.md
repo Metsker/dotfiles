@@ -191,9 +191,10 @@ pull up. Adding another compositor means adding one file next to `umbriel.nix`.
 `modules/agents.nix` owns Claude Code, pi, opencode and antigravity-cli. MCP servers are declared in one `writeText` JSON
 that Claude, pi and antigravity read; do not add servers to `~/.claude.json` or with `pi mcp add` / `agy mcp add`.
 
-Skills go into two folders: `~/.claude/skills`, the only one Claude Code reads, and `~/.agents/skills`,
-which pi reads. Own skills live in `config/skills/` and are linked into both as out-of-store links, so
-an edit needs no rebuild. Third-party skills come through agent-skills-nix (`programs.agent-skills`):
+Skills go into three folders: `~/.claude/skills` (Claude Code), `~/.agents/skills` (pi and opencode),
+and `~/.gemini/config/skills` (antigravity-cli). Own skills live in `config/skills/` and are linked into
+all three as out-of-store links, so an edit needs no rebuild. Third-party skills come through
+agent-skills-nix (`programs.agent-skills`):
 each skill repo is a `flake = false` input, so `nix flake update mattpocock-skills` bumps one, and its
 skills are store copies. Its targets use `structure = "link"`, per-file `home.file` links, because the
 default `rsync --delete` would claim the whole folder, which Claude's claude.ai

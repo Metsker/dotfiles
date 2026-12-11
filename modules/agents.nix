@@ -63,7 +63,7 @@
       ownSkills = lib.concatMap
         (name: map
           (dir: lib.nameValuePair "${dir}/${name}" { source = dotfile "skills/${name}"; })
-          [ ".claude/skills" ".agents/skills" ])
+          [ ".claude/skills" ".agents/skills" ".gemini/config/skills" ])
         (builtins.attrNames
           (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ../config/skills)));
 
@@ -118,6 +118,7 @@
         targets = {
           claude = { enable = true; dest = ".claude/skills"; structure = "link"; };
           agents = { enable = true; dest = ".agents/skills"; structure = "link"; };
+          antigravity = { enable = true; dest = ".gemini/config/skills"; structure = "link"; };
         };
       };
 
