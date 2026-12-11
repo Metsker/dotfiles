@@ -13,6 +13,7 @@
       claude-code = inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default;
       opencode-latest = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.default;
       pi-latest = inputs.pi-nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      qmd = inputs.qmd.packages.${pkgs.stdenv.hostPlatform.system}.default;
       instructions = dotfile "AGENTS.md";
 
       # Self-bundled npm tarball; drop for pkgs.chrome-devtools-mcp once NixOS/nixpkgs#586799 lands.
@@ -149,6 +150,7 @@
         offscreen
 
         pi-latest
+        qmd
         opencode-latest
         antigravity-cli
       ];

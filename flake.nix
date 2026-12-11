@@ -42,6 +42,8 @@
       url = "github:sadjow/pi-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # No nixpkgs.follows: node_modules FOD hash is tied to upstream's pin.
+    qmd.url = "github:tobi/qmd";
     zapret-rust = {
       url = "github:Sergeydigl3/zapret-discord-youtube-rust";
       inputs.nixpkgs.follows = "nixpkgs";
