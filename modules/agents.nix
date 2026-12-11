@@ -83,7 +83,7 @@
 
       offscreen = pkgs.writeShellApplication {
         name = "offscreen";
-        runtimeInputs = with pkgs; [ umbriel wayvnc python3Packages.vncdotool grim wlr-randr dbus util-linux procps gnugrep coreutils ];
+        runtimeInputs = with pkgs; [ umbriel wayvnc python3Packages.vncdotool grim wlr-randr dbus pulseaudio util-linux procps gnugrep coreutils ];
         text = builtins.readFile ../scripts/offscreen.sh;
       };
     in

@@ -5,13 +5,13 @@ shift 2
 
 # Runs a GUI app in its own contained headless umbriel, driven over wayvnc; state lives in <dir>.
 #
-#   start <dir> <app> [args...]  start umbriel, wayvnc and the app on a private D-Bus; prints the display path
+#   start <dir> <app> [args...]  start umbriel, wayvnc, null pulseaudio and the app on a private D-Bus; prints the display path
 #   input <dir> <actions...>     vncdo actions: move X Y, click 1, type 'text', key enter, pause 0.5, ...
 #   size <dir> <WxH> [scale]     resize the output, 1280x720 at scale 1 at start
 #   shot <dir> [png]             screenshot to png, <dir>/shot.png by default; prints the path
 #   wm <dir> <umbriel args...>   ask this umbriel: windows --json, focused-window, msg window-focus-right, ...
 #   env <dir>                    exports that make later commands clients of this instance, for eval
-#   stop <dir>                   stop the app, wayvnc and umbriel
+#   stop <dir>                   stop the app, wayvnc, pulseaudio and umbriel
 
 runtime=$(cat "$dir/runtime" 2>/dev/null || true)
 
@@ -31,14 +31,17 @@ need_umbriel() {
 client() {
   local display
   display=$(cat "$dir/display")
-  env -u DISPLAY -u WAYLAND_SOCKET -u DBUS_SESSION_BUS_ADDRESS XDG_RUNTIME_DIR="$runtime" \
-    WAYLAND_DISPLAY="$display" UMBRIEL_SOCKET="$runtime/umbriel-$display.sock" "$@"
+  env -u DISPLAY -u WAYLAND_SOCKET -u DBUS_SESSION_BUS_ADDRESS \
+    -u PULSE_RUNTIME_PATH -u PULSE_COOKIE -u PIPEWIRE_REMOTE -u ALSA_CARD \
+    XDG_RUNTIME_DIR="$runtime" WAYLAND_DISPLAY="$display" UMBRIEL_SOCKET="$runtime/umbriel-$display.sock" \
+    PULSE_SERVER="unix:$runtime/pulse/native" PULSE_CLIENTCONFIG="$runtime/pulse-client.conf" \
+    PIPEWIRE_RUNTIME_DIR="$runtime" ALSA_CONFIG_PATH="$runtime/alsa.conf" JACK_NO_START_SERVER=1 "$@"
 }
 
 stop_all() {
   local name pgid mount
   local pgids=()
-  for name in app keyboard wayvnc umbriel; do
+  for name in app keyboard wayvnc pulse umbriel; do
     pgid=$(cat "$dir/$name.pid" 2>/dev/null || true)
     if [ -n "$pgid" ]; then pgids+=("$pgid"); fi
     rm -f "$dir/$name.pid"
@@ -96,6 +99,13 @@ write_config() {
     >"$dir/umbriel.toml"
 }
 
+# Null-only ALSA and no-autospawn Pulse configs keep audio off hardware and the host session.
+write_audio_config() {
+  printf 'pcm.!default { type null }\npcm.null { type null }\npcm.sysdefault { type null }\npcm.plug { @args [ SLAVE ] @args.SLAVE { type string } type null }\n' \
+    >"$runtime/alsa.conf"
+  printf 'autospawn = no\nenable-shm = no\n' >"$runtime/pulse-client.conf"
+}
+
 case "$cmd" in
   start)
     [ $# -gt 0 ] || { echo "$usage" >&2; exit 2; }
@@ -115,6 +125,7 @@ case "$cmd" in
       chmod +x "$dir/bin/$stub"
     done
     write_config
+    write_audio_config
     # Its own runtime directory, no session bus and no service variables keep umbriel off the user's session.
     setsid env -u WAYLAND_DISPLAY -u WAYLAND_SOCKET -u DISPLAY -u DBUS_SESSION_BUS_ADDRESS -u UMBRIEL_SOCKET \
       -u NOTIFY_SOCKET -u SYSTEMD_EXEC_PID -u MANAGERPID -u INVOCATION_ID \
@@ -124,6 +135,17 @@ case "$cmd" in
       umbriel -c "$dir/umbriel.toml" </dev/null >"$dir/umbriel.log" 2>&1 &
     echo $! >"$dir/umbriel.pid"
     wait_for $! "$dir/umbriel.log" "umbriel socket" find_display
+    # A private null-sink PulseAudio gives Pulse clients a silent clock instead of falling back to hardware.
+    setsid env -u WAYLAND_DISPLAY -u WAYLAND_SOCKET -u DISPLAY -u DBUS_SESSION_BUS_ADDRESS \
+      -u PULSE_SERVER -u PULSE_RUNTIME_PATH -u PULSE_COOKIE -u PULSE_CLIENTCONFIG \
+      XDG_RUNTIME_DIR="$runtime" XDG_CONFIG_HOME="$runtime/pulse-config" XDG_STATE_HOME="$dir/state" \
+      pulseaudio --daemonize=no --exit-idle-time=-1 --disable-shm=yes --disallow-exit=yes \
+      --use-pid-file=no --log-target=stderr -n \
+      -L "module-native-protocol-unix auth-anonymous=1 auth-cookie-enabled=0" \
+      -L "module-null-sink sink_name=null sink_properties=device.description=Null" \
+      </dev/null >"$dir/pulse.log" 2>&1 &
+    echo $! >"$dir/pulse.pid"
+    wait_for $! "$dir/pulse.log" "PulseAudio socket" test -S "$runtime/pulse/native"
     # -S keeps wayvnc's control socket apart from other agents'.
     client setsid wayvnc -u -S "$runtime/vncctl.sock" "$runtime/vnc.sock" </dev/null >"$dir/wayvnc.log" 2>&1 &
     echo $! >"$dir/wayvnc.pid"
@@ -175,11 +197,11 @@ case "$cmd" in
   env)
     if alive; then
       display=$(cat "$dir/display")
-      printf 'export XDG_RUNTIME_DIR=%q WAYLAND_DISPLAY=%q UMBRIEL_SOCKET=%q; unset DISPLAY WAYLAND_SOCKET DBUS_SESSION_BUS_ADDRESS\n' \
-        "$runtime" "$display" "$runtime/umbriel-$display.sock"
+      printf 'export XDG_RUNTIME_DIR=%q WAYLAND_DISPLAY=%q UMBRIEL_SOCKET=%q PULSE_SERVER=%q PULSE_CLIENTCONFIG=%q PIPEWIRE_RUNTIME_DIR=%q ALSA_CONFIG_PATH=%q JACK_NO_START_SERVER=1; unset DISPLAY WAYLAND_SOCKET DBUS_SESSION_BUS_ADDRESS PULSE_RUNTIME_PATH PULSE_COOKIE PIPEWIRE_REMOTE ALSA_CARD\n' \
+        "$runtime" "$display" "$runtime/umbriel-$display.sock" "unix:$runtime/pulse/native" "$runtime/pulse-client.conf" "$runtime" "$runtime/alsa.conf"
     else
       # A dead end, so clients after a failed start err instead of reaching the user's session.
-      echo 'export XDG_RUNTIME_DIR=/nonexistent/offscreen WAYLAND_DISPLAY=/nonexistent/offscreen UMBRIEL_SOCKET=/nonexistent/offscreen; unset DISPLAY WAYLAND_SOCKET'
+      echo 'export XDG_RUNTIME_DIR=/nonexistent/offscreen WAYLAND_DISPLAY=/nonexistent/offscreen UMBRIEL_SOCKET=/nonexistent/offscreen PULSE_SERVER=unix:/nonexistent/offscreen PULSE_CLIENTCONFIG=/nonexistent/offscreen PIPEWIRE_RUNTIME_DIR=/nonexistent/offscreen ALSA_CONFIG_PATH=/nonexistent/offscreen JACK_NO_START_SERVER=1; unset DISPLAY WAYLAND_SOCKET DBUS_SESSION_BUS_ADDRESS PULSE_RUNTIME_PATH PULSE_COOKIE PIPEWIRE_REMOTE ALSA_CARD'
       echo "offscreen: no umbriel runs from $dir" >&2
       exit 1
     fi
