@@ -492,12 +492,16 @@ wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "kcolorscheme", "luciole", "umbriel" ]
-    community_ids = [ "claude-code", "opencode", "pi-agent", "neovim", "prismlauncher", "herdr", "yazi" ]
+    community_ids = [ "claude-code", "opencode", "neovim", "prismlauncher", "herdr", "yazi" ]
 
         [theme.templates.user.monstar]
         input_path = "/home/metsker/dotfiles/config/noctalia/templates/monstar"
         output_path = "~/.config/monstar/themes/noctalia"
         post_hook = "pkill -USR1 monstar 2>/dev/null || true"
+
+        [theme.templates.user.pi_agent]
+        input_path = "/home/metsker/dotfiles/config/noctalia/templates/pi-agent.json"
+        output_path = "~/.pi/agent/themes/noctalia.json"
 
         [theme.templates.user.teal]
         input_path = "/home/metsker/dev/teal/data/noctalia/colors.toml"
