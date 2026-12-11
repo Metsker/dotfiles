@@ -261,6 +261,22 @@
         "type": "github"
       }
     },
+    "modern-web-guidance": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796655213,
+        "narHash": "sha256-CtrjFxqTNEYAeRV6H5crXE5QHb8bW0hM/hfuOIvH/DE=",
+        "owner": "GoogleChrome",
+        "repo": "modern-web-guidance",
+        "rev": "583b65a74d801452949eee62242c1e432b804b1e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "GoogleChrome",
+        "repo": "modern-web-guidance",
+        "type": "github"
+      }
+    },
     "monstar": {
       "inputs": {
         "monstar-src": "monstar-src",
@@ -517,6 +533,7 @@
         "karpathy-skills": "karpathy-skills",
         "luciole": "luciole",
         "mattpocock-skills": "mattpocock-skills",
+        "modern-web-guidance": "modern-web-guidance",
         "monstar": "monstar",
         "nixpkgs": "nixpkgs_3",
         "noctalia-greeter": "noctalia-greeter",

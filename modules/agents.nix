@@ -97,8 +97,11 @@
           pixijs = { path = inputs.pixijs-skills; subdir = "skills"; };
           karpathy = { path = inputs.karpathy-skills; subdir = "skills"; };
           frontend-design = { path = inputs.claude-plugins-official; subdir = "plugins/frontend-design/skills"; };
+          modern-web-guidance = { path = inputs.modern-web-guidance; subdir = "skills"; };
         };
         skills.enableAll = [ "pixijs" "karpathy" "frontend-design" ];
+        # Pick only modern-web-guidance from the repo, skipping chrome-extensions.
+        skills.enable = [ "modern-web-guidance" ];
         # Flatten mattpocock's nested categories for Claude Code.
         skills.explicit = lib.listToAttrs
           (map (path: lib.nameValuePair (baseNameOf path) { from = "mattpocock"; inherit path; })
