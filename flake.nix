@@ -34,16 +34,8 @@
     };
     # No nixpkgs.follows so monstar.cachix.org hits.
     monstar.url = "github:Metsker/monstar-nix";
-    # No nixpkgs.follows so claude-code.cachix.org hits.
-    claude-code.url = "github:sadjow/claude-code-nix";
-    # No nixpkgs.follows: node_modules FOD hash is tied to upstream's pin.
-    opencode.url = "github:anomalyco/opencode";
-    pi-nix = {
-      url = "github:sadjow/pi-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # No nixpkgs.follows: node_modules FOD hash is tied to upstream's pin.
-    qmd.url = "github:tobi/qmd";
+    # No nixpkgs.follows so cache.numtide.com hits.
+    llm-agents.url = "github:numtide/llm-agents.nix";
     zapret-rust = {
       url = "github:Sergeydigl3/zapret-discord-youtube-rust";
       inputs.nixpkgs.follows = "nixpkgs";

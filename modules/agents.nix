@@ -2,90 +2,57 @@
 
 {
   flake.modules.nixos.base.nix.settings = {
-    extra-substituters = [ "https://claude-code.cachix.org" ];
-    extra-trusted-public-keys = [ "claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk=" ];
+    extra-substituters = [ "https://cache.numtide.com" ];
+    extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
   };
 
   flake.modules.homeManager.metsker = { config, lib, pkgs, dotfile, ... }:
     let
-      dotfiles = "${config.home.homeDirectory}/dotfiles/config";
+      llm-agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+      linkTo = source: paths: lib.genAttrs paths (_: { inherit source; });
 
-      claude-code = inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      opencode-latest = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      pi-latest = inputs.pi-nix.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      qmd = inputs.qmd.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      instructions = dotfile "AGENTS.md";
+      skillDirs = {
+        claude = ".claude/skills";
+        agents = ".agents/skills";
+        antigravity = ".gemini/config/skills";
+      };
 
-      # Self-bundled npm tarball; drop for pkgs.chrome-devtools-mcp once NixOS/nixpkgs#586799 lands.
-      chrome-devtools-mcp = pkgs.stdenv.mkDerivation (finalAttrs: {
-        pname = "chrome-devtools-mcp";
-        version = "1.13.0";
-        src = pkgs.fetchurl {
-          url = "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-${finalAttrs.version}.tgz";
-          hash = "sha256-kVjEtKh5LLUirkb3buqpSRzgRhajrpcimhYnfgKkrqQ=";
-        };
-        nativeBuildInputs = [ pkgs.makeWrapper ];
-        dontBuild = true;
-        installPhase = ''
-          runHook preInstall
-          mkdir -p $out/lib/chrome-devtools-mcp
-          cp -r . $out/lib/chrome-devtools-mcp/
-          makeWrapper ${pkgs.nodejs}/bin/node $out/bin/chrome-devtools-mcp \
-            --add-flags $out/lib/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js
-          runHook postInstall
-        '';
-      });
-
-      mcpConfig = pkgs.writeText "mcp.json" (builtins.toJSON {
-        mcpServers = {
-          # --isolated keeps profile out of store; fixed viewport for consistent screenshots.
-          playwright = {
-            command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
-            args = [ "--headless" "--isolated" "--viewport-size" "1440x900" ];
+      mcpConfig =
+        let
+          # Self-bundled npm tarball; drop for pkgs.chrome-devtools-mcp once NixOS/nixpkgs#586799 lands.
+          chromeDevtoolsMcp = pkgs.fetchzip {
+            url = "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-1.13.0.tgz";
+            hash = "sha256-Tq62vmf6Z2OxG7cQ+PYuI5OYrBVeUbfkGGPXFrhb3L8=";
           };
-          context7 = { command = "${pkgs.context7-mcp}/bin/context7-mcp"; args = [ ]; };
-
-          # Reuse Playwright's patched NixOS Chromium instead of Puppeteer's download.
-          chrome-devtools = {
-            command = "${chrome-devtools-mcp}/bin/chrome-devtools-mcp";
-            args = [
-              "--headless"
-              "--isolated"
-              "--executablePath=${pkgs.playwright-driver.browsers}/chromium-${pkgs.playwright-driver.browsersJSON.chromium.revision}/chrome-linux64/chrome"
-              "--viewport=1440x900"
-              "--usageStatistics=false"
-            ];
+        in
+        pkgs.writeText "mcp.json" (builtins.toJSON {
+          mcpServers = {
+            # --isolated keeps profile out of store; fixed viewport for consistent screenshots.
+            playwright = {
+              command = "${pkgs.playwright-mcp}/bin/playwright-mcp";
+              args = [ "--headless" "--isolated" "--viewport-size" "1440x900" ];
+            };
+            context7 = { command = "${pkgs.context7-mcp}/bin/context7-mcp"; args = [ ]; };
+            # Reuse Playwright's patched NixOS Chromium instead of Puppeteer's download.
+            chrome-devtools = {
+              command = "${pkgs.nodejs}/bin/node";
+              args = [
+                "${chromeDevtoolsMcp}/out/Default/gen/src/bin/chrome-devtools-mcp.js"
+                "--headless"
+                "--isolated"
+                "--executablePath=${pkgs.playwright-driver.browsers}/chromium-${pkgs.playwright-driver.browsersJSON.chromium.revision}/chrome-linux64/chrome"
+                "--viewport=1440x900"
+                "--usageStatistics=false"
+              ];
+            };
           };
-        };
-      });
+        });
 
       # Per-skill out-of-store links so third-party tools can share the folders.
-      ownSkills = lib.concatMap
-        (name: map
-          (dir: lib.nameValuePair "${dir}/${name}" { source = dotfile "skills/${name}"; })
-          [ ".claude/skills" ".agents/skills" ".gemini/config/skills" ])
-        (builtins.attrNames
-          (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ../config/skills)));
-
-      mattpocockSkills = map (lib.removePrefix "./skills/")
-        (lib.importJSON "${inputs.mattpocock-skills}/.claude-plugin/plugin.json").skills;
-
-      # =form required: --mcp-config is variadic and eats the subcommand otherwise.
-      claude = pkgs.writeShellScriptBin "claude" ''
-        exec ${claude-code}/bin/claude --mcp-config=${mcpConfig} "$@"
-      '';
-
-      claude-notify = pkgs.writeShellApplication {
-        name = "claude-notify";
-        runtimeInputs = [ pkgs.curl pkgs.jq pkgs.coreutils ];
-        text = builtins.readFile ../scripts/claude-notify.sh;
-      };
-
-      offscreen = pkgs.writeShellApplication {
-        name = "offscreen";
-        runtimeInputs = with pkgs; [ umbriel wayvnc python3Packages.vncdotool grim wlr-randr dbus pulseaudio util-linux procps gnugrep coreutils ];
-        text = builtins.readFile ../scripts/offscreen.sh;
-      };
+      ownSkills = lib.listToAttrs (lib.concatMap
+        (name: map (dir: lib.nameValuePair "${dir}/${name}" { source = dotfile "skills/${name}"; })
+          (lib.attrValues skillDirs))
+        (builtins.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir ../config/skills))));
     in
     {
       imports = [ inputs.agent-skills.homeManagerModules.default ];
@@ -99,65 +66,86 @@
           frontend-design = { path = inputs.claude-plugins-official; subdir = "plugins/frontend-design/skills"; };
           modern-web-guidance = { path = inputs.modern-web-guidance; subdir = "skills"; };
         };
-        skills.enableAll = [ "pixijs" "karpathy" "frontend-design" ];
-        # Pick only modern-web-guidance from the repo, skipping chrome-extensions.
-        skills.enable = [ "modern-web-guidance" ];
-        # Flatten mattpocock's nested categories for Claude Code.
-        skills.explicit = lib.listToAttrs
-          (map (path: lib.nameValuePair (baseNameOf path) { from = "mattpocock"; inherit path; })
-            (lib.remove "engineering/code-review" mattpocockSkills)) // {
-          # Renamed to avoid colliding with Claude Code's built-in /code-review.
-          mattpocock-code-review = {
-            from = "mattpocock";
-            path = "engineering/code-review";
-            transform = { original, ... }:
-              builtins.replaceStrings [ "name: code-review\n" ] [ "name: mattpocock-code-review\n" ] original;
-          };
+        skills = {
+          enableAll = [ "pixijs" "karpathy" "frontend-design" ];
+          # Pick only modern-web-guidance from the repo, skipping chrome-extensions.
+          enable = [ "modern-web-guidance" ];
+          # Flatten mattpocock's nested categories for Claude Code.
+          explicit =
+            let
+              paths = map (lib.removePrefix "./skills/")
+                (lib.importJSON "${inputs.mattpocock-skills}/.claude-plugin/plugin.json").skills;
+            in
+            lib.listToAttrs
+              (map
+                (path: lib.nameValuePair (baseNameOf path) { from = "mattpocock"; inherit path; })
+                (lib.remove "engineering/code-review" paths)) // {
+              # Renamed to avoid colliding with Claude Code's built-in /code-review.
+              mattpocock-code-review = {
+                from = "mattpocock";
+                path = "engineering/code-review";
+                transform = { original, ... }:
+                  builtins.replaceStrings [ "name: code-review\n" ] [ "name: mattpocock-code-review\n" ] original;
+              };
+            };
         };
         # Per-file links; default rsync --delete would wipe unmanaged skills.
-        targets = {
-          claude = { enable = true; dest = ".claude/skills"; structure = "link"; };
-          agents = { enable = true; dest = ".agents/skills"; structure = "link"; };
-          antigravity = { enable = true; dest = ".gemini/config/skills"; structure = "link"; };
-        };
+        targets = lib.mapAttrs (_: dest: { enable = true; inherit dest; structure = "link"; }) skillDirs;
       };
 
       # ln -sf survives Claude Code and OpenCode atomically rewriting config at runtime.
       home.activation.agentRuntimeConfigs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        cfg="${config.home.homeDirectory}/dotfiles/config"
         run mkdir -p "$HOME/.claude" "$HOME/.config/opencode"
-        run ln -sf "${dotfiles}/claude/settings.json" "$HOME/.claude/settings.json"
-        run ln -sf "${dotfiles}/opencode/opencode.json" "$HOME/.config/opencode/opencode.json"
+        run ln -sf "$cfg/claude/settings.json" "$HOME/.claude/settings.json"
+        run ln -sf "$cfg/opencode/opencode.json" "$HOME/.config/opencode/opencode.json"
       '';
 
-      xdg.configFile."opencode/AGENTS.md".source = instructions;
-
-      home.file = lib.listToAttrs ownSkills // {
-        ".claude/CLAUDE.md".source = instructions;
-        ".claude/keybindings.json".source = dotfile "claude/keybindings.json";
-
-        ".gemini/settings.json".source = dotfile "gemini/settings.json";
-        ".gemini/AGENTS.md".source = instructions;
-        ".gemini/config/AGENTS.md".source = instructions;
-        # Read-only store link; edit mcpConfig instead of `agy mcp add`.
-        ".gemini/config/mcp_config.json".source = mcpConfig;
-
-        ".pi/agent/settings.json".source = dotfile "pi/settings.json";
-        ".pi/agent/keybindings.json".source = dotfile "pi/keybindings.json";
-        ".pi/agent/AGENTS.md".source = instructions;
-        ".pi/agent/extensions".source = dotfile "pi/extensions";
-        # Read-only store link; edit mcpConfig instead of `pi mcp add`.
-        ".pi/agent/mcp.json".source = mcpConfig;
-      };
+      home.file =
+        ownSkills
+        // linkTo (dotfile "AGENTS.md") [
+          ".claude/CLAUDE.md"
+          ".config/opencode/AGENTS.md"
+          ".gemini/AGENTS.md"
+          ".gemini/config/AGENTS.md"
+          ".pi/agent/AGENTS.md"
+        ]
+        # Read-only store links; edit mcpConfig instead of `pi mcp add` / `agy mcp add`.
+        // linkTo mcpConfig [
+          ".gemini/config/mcp_config.json"
+          ".pi/agent/mcp.json"
+        ]
+        // {
+          ".claude/keybindings.json".source = dotfile "claude/keybindings.json";
+          ".gemini/settings.json".source = dotfile "gemini/settings.json";
+          ".pi/agent/settings.json".source = dotfile "pi/settings.json";
+          ".pi/agent/keybindings.json".source = dotfile "pi/keybindings.json";
+          ".pi/agent/extensions".source = dotfile "pi/extensions";
+        };
 
       home.packages = with pkgs; [
-        claude
-        claude-notify
-        offscreen
+        # =form required: --mcp-config is variadic and eats the subcommand otherwise.
+        (writeShellScriptBin "claude" ''
+          exec ${llm-agents.claude-code}/bin/claude --mcp-config=${mcpConfig} "$@"
+        '')
+        # Force Kitty graphics; monstar and herdr don't answer XTVERSION as kitty/Ghostty.
+        (writeShellScriptBin "agy" ''
+          AGY_CLI_GRAPHICS="''${AGY_CLI_GRAPHICS:-kitty}" exec ${llm-agents.antigravity-cli}/bin/agy "$@"
+        '')
+        (writeShellApplication {
+          name = "claude-notify";
+          runtimeInputs = [ curl jq coreutils ];
+          text = builtins.readFile ../scripts/claude-notify.sh;
+        })
+        (writeShellApplication {
+          name = "offscreen";
+          runtimeInputs = [ umbriel wayvnc python3Packages.vncdotool grim wlr-randr dbus pulseaudio util-linux procps gnugrep coreutils ];
+          text = builtins.readFile ../scripts/offscreen.sh;
+        })
 
-        pi-latest
-        qmd
-        opencode-latest
-        antigravity-cli
+        llm-agents.pi
+        llm-agents.qmd
+        llm-agents.opencode
       ];
 
       programs.fish.shellAliases = {
