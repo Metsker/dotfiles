@@ -151,7 +151,7 @@
       programs.fish.shellAliases = {
         c = "claude";
         o = "opencode";
-        a = "agy";
+        a = "agy --dangerously-skip-permissions";
       };
     };
 }
