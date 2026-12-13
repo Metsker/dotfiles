@@ -5,6 +5,8 @@
     boot.loader.efi.canTouchEfiVariables = true;
     boot.loader.timeout = 1;
 
+    boot.tmp.cleanOnBoot = true;
+
     boot.plymouth = {
       enable = true;
       theme = "seal_3";
