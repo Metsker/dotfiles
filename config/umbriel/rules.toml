@@ -21,7 +21,7 @@ default_floating = true
 default_floating_size_px = { width = 800, height = 600 }
 
 [[window_rule]]
-match.app_id = "^(com[.]gabm[.]satty|mpv|imv|dua|btop)$"
+match.app_id = "^(mpv|imv|dua|btop)$"
 default_floating = true
 default_floating_size = { width = 0.75, height = 0.75 }
 
@@ -57,7 +57,3 @@ blur = true
 blur_ignore_alpha = 0.5
 blur_popups = true
 blur_optimized = false
-
-[[layer_rule]]
-match.namespace = "^(selection|wayfreeze|hyprpicker)$"
-blur = false

@@ -1,9 +1,8 @@
-query=${1:?usage: wminfo boxes|focused-name|float-rules|float-rule <appid> <title>}
+query=${1:?usage: wminfo focused-name|float-rules|float-rule <appid> <title>}
 
 # The only script that names a compositor: the wayland tools and noctalia's window-info float rules ask
 # these questions and stay branch-free, so a new compositor is one more case block here and nothing else.
 #
-#   boxes                 window rectangles for slurp to snap to, one "x,y wxh label" per line
 #   focused-name          the focused window's process name, or its app id where the IPC carries no pid
 #   float-rules           the compositor's own float rules, one "appid<tab>title<tab>title..." per
 #                         line, the app id first and every title floated under it after it
@@ -25,14 +24,6 @@ tab=$(printf '\t')
 case "${XDG_CURRENT_DESKTOP:-}" in
   umbriel)
     case "$query" in
-      # Windows carry layout coordinates whatever workspace they sit on, so keep the visible ones.
-      boxes)
-        umbriel windows --json 2>/dev/null \
-          | jq -r --argjson ws "$(umbriel workspaces --json 2>/dev/null || echo '[]')" \
-              '($ws | map(select(.active) | .id)) as $visible
-               | .[]
-               | select(.workspace as $w | $visible | index($w))
-               | "\(.x),\(.y) \(.w)x\(.h) \(.app_id)"' 2>/dev/null || true ;;
       # focused is set once per output; active marks the single window holding the keyboard.
       focused-name)
         pid_name "$(umbriel windows --json 2>/dev/null | jq -r '.[] | select(.active) | .pid // empty' 2>/dev/null || true)" ;;

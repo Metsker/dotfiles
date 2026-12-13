@@ -482,6 +482,15 @@ umbriel_audio_provider_enabled = true
     transparency_mode = "soft"
     wallpaper_placement = "floating"
 
+    [shell.screenshot]
+    append_mode_suffix = false
+    copy_to_clipboard = true
+    directory = "~/Pictures/Screenshots"
+    filename_pattern = "%Y-%m-%d_%H-%M-%S"
+    pipe_command = "screenshot-notify"
+    pipe_to_command = true
+    save_to_file = false
+
 [theme]
 builtin = "Ayu"
 community_palette = "Atuel"

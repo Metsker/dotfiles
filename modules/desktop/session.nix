@@ -91,18 +91,13 @@
       config.voxtype.package
 
       (writeShellApplication {
-        name = "screenshot";
-        runtimeInputs = [ grim slurp satty wayfreeze wl-clipboard libnotify imagemagick wlr-randr jq wminfo ];
-        text = builtins.readFile ../../scripts/screenshot.sh;
-      })
-      (writeShellApplication {
-        name = "colorpicker";
-        runtimeInputs = [ wayfreeze hyprpicker ];
-        text = builtins.readFile ../../scripts/colorpicker.sh;
+        name = "screenshot-notify";
+        runtimeInputs = [ coreutils libnotify config.programs.noctalia.package ];
+        text = builtins.readFile ../../scripts/screenshot-notify.sh;
       })
       (writeShellApplication {
         name = "textpicker";
-        runtimeInputs = [ wayfreeze slurp grim tesseract wl-clipboard libnotify imagemagick wlr-randr jq wminfo ];
+        runtimeInputs = [ tesseract wl-clipboard libnotify ];
         text = builtins.readFile ../../scripts/textpicker.sh;
       })
       (writeShellApplication {
@@ -122,8 +117,6 @@
       })
       wvkbd-deskintl
 
-      hyprpicker
-      slurp
       wl-clipboard
       libnotify
     ];
