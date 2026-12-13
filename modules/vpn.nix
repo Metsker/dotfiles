@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.base = { pkgs, ... }: {
+  flake.modules.nixos.base = { lib, pkgs, ... }: {
     # Kept out of git/store because it holds the node password.
     services.mihomo = {
       enable = true;
@@ -8,6 +8,9 @@
       # Needed for PROCESS-NAME rules across users.
       processesInfo = true;
     };
+
+    # Do not auto-start mihomo; AmneziaWG is the active VPN.
+    systemd.services.mihomo.wantedBy = lib.mkForce [ ];
 
     # Module adds the root daemon the GUI requires.
     programs.amnezia-vpn.enable = true;
