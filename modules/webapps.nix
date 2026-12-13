@@ -8,14 +8,6 @@
           url = "https://tldraw.com/";
           name = "tldraw";
         };
-        brain = {
-          url = "https://notes.metsker.dev/brain";
-          name = "Brain";
-        };
-        gamedev = {
-          url = "https://notes.metsker.dev/gamedev";
-          name = "Gamedev";
-        };
       };
 
       iconSrc = app:
