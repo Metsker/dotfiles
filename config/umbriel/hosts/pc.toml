@@ -98,3 +98,10 @@ match.at_startup = true
 default_output = "HDMI-A-1"
 default_workspace = 3
 default_focused = false
+
+# Match HoYoPlay's 1280x720 physical content to DP-2's 1.25 scale.
+[[window_rule]]
+match.app_id = "^(hyp[.]exe|steam_app_[0-9]+)$"
+match.title = "^HoYoPlay$"
+match.output = "^DP-2$"
+default_floating_size_px = { width = 1024, height = 576 }

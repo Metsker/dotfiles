@@ -51,6 +51,24 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
+# HoYoPlay is a fixed 1280x720 CEF launcher that breaks when tiled.
+[[window_rule]]
+match.app_id = "^hyp[.]exe$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = "^steam_app_[0-9]+$"
+match.title = "^(Dialog - )?HoYoPlay$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+# Trim winewayland's blank 30px caption strip on the main HoYoPlay window.
+[[window_rule]]
+match.app_id = "^(hyp[.]exe|steam_app_[0-9]+)$"
+match.title = "^HoYoPlay$"
+default_floating_size_px = { width = 1280, height = 720 }
+
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
 blur = true
