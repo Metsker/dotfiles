@@ -32,7 +32,6 @@
 
 "Mod+Return" = "spawn $TERMINAL"
 "Mod+Alt+Return" = "spawn $TERMINAL -e herdr"
-"Mod+Shift+Return" = "spawn ~/dev/teal/build/teal"
 "Mod+Shift+S" = "spawn $TERMINAL --working-directory ~/dotfiles/ -e nvim modules/"
 "Mod+Shift+W" = "spawn $TERMINAL --working-directory ~/dotfiles/config/umbriel/ -e nvim ."
 "Mod+Shift+E" = "spawn zen-beta"
