@@ -51,7 +51,14 @@
 
       qt = {
         enable = true;
-        platformTheme.name = "kde";
+        platformTheme = {
+          name = "kde";
+          # Drop kdePackages.systemsettings from Home Manager's kde default.
+          package = with pkgs.kdePackages; [
+            kio
+            plasma-integration
+          ];
+        };
         style = {
           name = "darkly";
           package = pkgs.darkly;
@@ -74,11 +81,5 @@
       };
 
       home.packages = [ pkgs.kdePackages.breeze-icons ];
-
-      xdg.desktopEntries.systemsettings = {
-        name = "System Settings";
-        exec = "systemsettings";
-        noDisplay = true;
-      };
     };
 }
