@@ -480,12 +480,12 @@ umbriel_audio_provider_enabled = true
     [shell.screenshot]
     append_mode_suffix = false
     copy_to_clipboard = true
+    delete_clears_clipboard = true
     directory = "~/Pictures/Screenshots"
     filename_pattern = "%Y-%m-%d_%H-%M-%S"
-    pipe_command = "screenshot-notify"
-    pipe_to_command = true
+    pipe_to_command = false
     region_dim_opacity = 0.4499999899417162
-    save_to_file = false
+    save_to_file = true
 
 [theme]
 builtin = "Ayu"

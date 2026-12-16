@@ -51,7 +51,7 @@
 "Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 "Ctrl+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Print" = { action = "spawn noctalia msg color-pick", repeat = false }
-"Mod+Ctrl+Print" = { action = "spawn noctalia msg screenshot-region --no-copy-to-clipboard --pipe-command textpicker", repeat = false }
+"Mod+Ctrl+Print" = { action = "spawn noctalia msg screenshot-region --no-save-to-file --no-copy-to-clipboard --pipe-to-command --pipe-command textpicker", repeat = false }
 # Avoid Alt+Print: the kernel's Magic SysRq filter swallows KEY_SYSRQ while Alt is held.
 "Mod+Shift+Print" = { action = "spawn record", repeat = false }
 

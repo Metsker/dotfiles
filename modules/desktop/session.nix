@@ -82,11 +82,6 @@
       config.voxtype.package
 
       (writeShellApplication {
-        name = "screenshot-notify";
-        runtimeInputs = [ coreutils libnotify config.programs.noctalia.package ];
-        text = builtins.readFile ../../scripts/screenshot-notify.sh;
-      })
-      (writeShellApplication {
         name = "textpicker";
         runtimeInputs = [ tesseract wl-clipboard libnotify ];
         text = builtins.readFile ../../scripts/textpicker.sh;

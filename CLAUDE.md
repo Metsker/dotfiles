@@ -112,9 +112,10 @@ The one exception is `window-info`'s focused window: it comes from noctalia's in
 compositor that widget stays hidden until its watcher learns that compositor's event format.
 
 Screenshots, color picking and OCR capture all run through noctalia (`screenshot-window`,
-`screenshot-fullscreen`, `color-pick`, and `screenshot-region`). `[shell.screenshot]` sets
-`pipe_command = "screenshot-notify"` to offer Edit (noctalia's annotator) and Save actions on
-captures, while `Mod+Ctrl+Print` overrides `pipe_command` to `textpicker` for region OCR.
+`screenshot-fullscreen`, `color-pick`, and `screenshot-region`). `[shell.screenshot]` saves and
+copies captures by default, relying on noctalia's built-in saved notification for preview,
+annotation, and trash actions (which also clears the clipboard); `Mod+Ctrl+Print` overrides those
+flags to pipe region captures directly to `textpicker` for OCR.
 
 ### Overlays
 
