@@ -3,7 +3,8 @@
 # so the answer is written there and reloaded before the recording begins.
 service() { noctalia msg plugin noctalia/screen_recorder:service all "$1"; }
 
-if pgrep -x gpu-screen-recorder >/dev/null; then
+# Linux truncates /proc/pid/comm to 15 chars, so match the command line instead of -x.
+if pgrep -f '^([^ ]*/)?gpu-screen-recorder( |$)' >/dev/null; then
   service stop
   exit 0
 fi
