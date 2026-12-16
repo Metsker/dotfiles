@@ -101,6 +101,9 @@
     xdg.configFile."herdr/config.toml".source = dotfile "herdr/config.toml";
     xdg.configFile."herdr/plugins/config/cloudmanic.herdr-plus".source =
       dotfile "herdr/plugins/config/cloudmanic.herdr-plus";
+    # Fix agy 1.5.x two-line working footer; drop once upstream agy.toml updates past 2026.10.05.1.
+    xdg.configFile."herdr/agent-detection/agy.toml".source =
+      dotfile "herdr/agent-detection/agy.toml";
 
     # Gives herdr's app_id an icon so noctalia skips theme-dir scans.
     xdg.desktopEntries.herdr = {
