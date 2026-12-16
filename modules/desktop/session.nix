@@ -1,14 +1,5 @@
-{ inputs, ... }:
-
 {
   flake.modules.nixos.base = { pkgs, ... }: {
-    imports = [ inputs.noctalia-greeter.nixosModules.default ];
-
-    nix.settings.extra-substituters = [ "https://noctalia.cachix.org" ];
-    nix.settings.extra-trusted-public-keys = [
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-    ];
-
     services.displayManager.noctalia-greeter.enable = true;
 
     # Autologin on boot; logging out returns to the greeter.

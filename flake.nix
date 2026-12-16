@@ -15,10 +15,6 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -32,10 +28,6 @@
     monstar.url = "github:Metsker/monstar-nix";
     # No nixpkgs.follows so cache.numtide.com hits.
     llm-agents.url = "github:numtide/llm-agents.nix";
-    zapret-rust = {
-      url = "github:Sergeydigl3/zapret-discord-youtube-rust";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     agent-skills = {
       url = "github:Kyure-A/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
