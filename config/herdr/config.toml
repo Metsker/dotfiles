@@ -25,6 +25,7 @@ enabled = false
 
 [ui.toast]
 delivery = "system"
+delay_seconds = 3
 
 [theme]
 name = "terminal"

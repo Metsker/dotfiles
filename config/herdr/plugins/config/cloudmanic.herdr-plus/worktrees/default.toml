@@ -2,8 +2,8 @@
 repo = "*"
 
 [[tabs]]
-name = "claude"
-command = "claude"
+name = "agent"
+command = "a"
 
 [[tabs]]
 name = "shell"
