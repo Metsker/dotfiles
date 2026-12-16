@@ -5,7 +5,7 @@
         name = "petitplanet";
         runtimeInputs = with pkgs; [
           umu-launcher
-          _7zz-rar
+          _7zz
           imagemagick
           coreutils
           gnugrep

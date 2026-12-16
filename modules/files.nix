@@ -16,8 +16,7 @@
     {
       home.packages = [
         pkgs.luciole
-        # Provides 7zz with RAR support on PATH for luciole's encrypted RAR handling.
-        pkgs._7zz-rar
+        pkgs._7zz
       ];
 
       # Base config only; luciole refuses to save GUI overrides to a symlinked settings.toml.

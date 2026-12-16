@@ -19,9 +19,23 @@
   flake.modules.nixos.pc.nixpkgs.overlays = [
     (final: prev: {
       # Fix WebKitGTK dmabuf Protocol error 71 on NVIDIA; drop once fixed on wlroots.
-      telegram-desktop = prev.telegram-desktop.overrideAttrs (old: {
-        qtWrapperArgs = old.qtWrapperArgs ++ [ "--set" "WEBKIT_DISABLE_DMABUF_RENDERER" "1" ];
-      });
+      telegram-desktop = final.symlinkJoin {
+        name = "telegram-desktop-${prev.telegram-desktop.version}";
+        paths = [ prev.telegram-desktop ];
+        nativeBuildInputs = [ final.makeWrapper ];
+        postBuild = ''
+          rm $out/bin/Telegram
+          makeWrapper ${prev.telegram-desktop}/bin/Telegram $out/bin/Telegram \
+            --set WEBKIT_DISABLE_DMABUF_RENDERER 1
+          # Point D-Bus activation at the wrapped binary too.
+          rm -rf $out/share/dbus-1
+          mkdir -p $out/share/dbus-1/services
+          substitute ${prev.telegram-desktop}/share/dbus-1/services/org.telegram.desktop.service \
+            $out/share/dbus-1/services/org.telegram.desktop.service \
+            --replace-fail "${prev.telegram-desktop}" "$out"
+        '';
+        inherit (prev.telegram-desktop) meta;
+      };
 
       # Avoid stale VA-API frames on NVIDIA; drop after next Discord Electron update.
       discord = final.symlinkJoin {

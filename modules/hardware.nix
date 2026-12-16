@@ -48,12 +48,7 @@
 
   flake.modules.nixos.pc = { config, lib, pkgs, ... }: {
     # Out-of-tree it87 for IT8689E sensors (needs pc.nix's acpi_enforce_resources=lax).
-    boot.extraModulePackages = [
-      # Install under updates/ to outrank in-tree it87; drop once nixpkgs does.
-      (config.boot.kernelPackages.it87.overrideAttrs (old: {
-        makeFlags = lib.filter (f: !lib.hasPrefix "INSTALL_MOD_DIR=" f) old.makeFlags ++ [ "INSTALL_MOD_DIR=updates" ];
-      }))
-    ];
+    boot.extraModulePackages = [ config.boot.kernelPackages.it87 ];
     boot.kernelModules = [ "it87" ];
 
     # SMU mailbox for runtime Curve Optimizer offsets.

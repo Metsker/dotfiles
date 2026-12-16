@@ -1,15 +1,5 @@
 {
   flake.modules.nixos.base = { pkgs, ... }: {
-    # Build tiled with Qt6 for dark theming; drop once nixpkgs moves off libsForQt5.
-    nixpkgs.overlays = [
-      (final: prev: {
-        tiled = (prev.tiled.override { libsForQt5 = final.qt6Packages; }).overrideAttrs (old: {
-          # wrapQtAppsHook needs qtbase directly for qtPluginPrefix.
-          buildInputs = old.buildInputs ++ [ final.qt6Packages.qtbase ];
-        });
-      })
-    ];
-
     # Use nixpkgs' patched browsers; projects pin playwright@$PLAYWRIGHT_NIX_VERSION.
     environment.sessionVariables = {
       PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";

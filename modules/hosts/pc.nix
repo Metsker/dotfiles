@@ -15,6 +15,7 @@
 
     hardware.nvidia = {
       modesetting.enable = true;
+      nvidiaSettings = false;
       # RTX 5060 (Blackwell) requires the open kernel modules.
       open = true;
       package = config.boot.kernelPackages.nvidiaPackages.latest;
