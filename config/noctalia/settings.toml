@@ -512,43 +512,20 @@ wallpaper_scheme = "m3-content"
         output_path = "~/.config/teal/colors.toml"
 
 [wallpaper]
-directory = "~/Pictures/Wallpapers"
+directory = "/home/metsker/dotfiles/wallpapers"
+transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-0jdmkm.jpg"
+    path = "/home/metsker/dotfiles/wallpapers/wallhaven-x6128o.jpg"
 
     [wallpaper.last]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-0jdmkm.jpg"
-
-    [wallpaper.monitors.DP-1]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-6lekex.jpg"
+    path = "/home/metsker/dotfiles/wallpapers/wallhaven-x6128o.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-x6128o.jpg"
+    path = "/home/metsker/dotfiles/wallpapers/wallhaven-x6128o.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-x6128o.jpg"
-
-    [wallpaper.monitors.HDMI-A-2]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-6lekex.jpg"
-
-    [wallpaper.monitors.HDMI-A-3]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-6lekex.jpg"
-
-    [wallpaper.monitors.eDP-1]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-0jdmkm.jpg"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-qrjww5.jpg"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
-
-    [[wallpaper.favorite]]
-    palette_source = "wallpaper"
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-x6128o.jpg"
-    theme_mode = "dark"
-    wallpaper_scheme = "m3-content"
+    path = "/home/metsker/dotfiles/wallpapers/wallhaven-x6128o.jpg"
 
 [widget.active_window]
 min_length = 0
