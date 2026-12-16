@@ -17,10 +17,10 @@ end = [
     "audio_visualizer",
     "media",
     "volume",
-    "cpu",
-    "bar",
     "usage",
     "battery",
+    "cpu",
+    "bar",
     "network",
     "bluetooth",
     "keyboard_layout"
@@ -489,6 +489,7 @@ umbriel_audio_provider_enabled = true
     filename_pattern = "%Y-%m-%d_%H-%M-%S"
     pipe_command = "screenshot-notify"
     pipe_to_command = true
+    region_dim_opacity = 0.4499999899417162
     save_to_file = false
 
 [theme]
@@ -579,6 +580,7 @@ format = "{:%a %d %b %H:%M}"
 [widget.cpu]
 show_glyph = false
 show_value = false
+stat = "cpu_temp"
 
 [widget.dictation]
 type = "metsker/voxtype:indicator"
