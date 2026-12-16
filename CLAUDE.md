@@ -1,7 +1,3 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## What this is
 
 A NixOS flake configuring two hosts - `pc` (the desktop) and `t490` (the laptop) - plus the plain-text
