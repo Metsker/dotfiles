@@ -1,5 +1,3 @@
-{ inputs, ... }:
-
 {
   flake.modules.nixos.base = {
     # Needed by luciole for removable drives, Trash, and remote folders.
@@ -17,7 +15,7 @@
     in
     {
       home.packages = [
-        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+        pkgs.luciole
         # Provides 7zz with RAR support on PATH for luciole's encrypted RAR handling.
         pkgs._7zz-rar
       ];

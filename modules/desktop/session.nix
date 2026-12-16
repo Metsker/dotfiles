@@ -23,7 +23,7 @@
     # Enable native Wayland in nixpkgs Electron/Chromium wrappers.
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-    xdg.portal.extraPortals = [ inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+    xdg.portal.extraPortals = [ pkgs.luciole ];
     # Make Qt apps use the portal instead of KDE's built-in dialog.
     environment.sessionVariables.PLASMA_INTEGRATION_USE_PORTAL = "1";
 

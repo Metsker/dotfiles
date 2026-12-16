@@ -13,7 +13,7 @@ No build system, no tests - the rebuild is the test.
 ```sh
 nh os switch          # rebuild + activate (nh is pinned to this flake in modules/system.nix)
 nh os boot            # activate on next boot
-nix flake update umbriel  # update one input; `nix flake update` updates all
+nix flake update nixpkgs  # update one input; `nix flake update` updates all
 nixpkgs-fmt modules/  # formatter; `nil` is the LSP
 git submodule update --init  # config/nvim is a submodule (github.com/Metsker/nvim)
 ```
@@ -50,7 +50,7 @@ outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.imp
 Every `.nix` file under `modules/` is therefore a **flake-parts module**, auto-imported. No file
 imports another by path, so files can be renamed and moved freely. Each one owns a **domain**
 *across every layer it touches* - `modules/desktop/umbriel.nix` carries the compositor's NixOS
-options, its overlay, the portal config and the `~/.config/umbriel` symlink together.
+options, the portal config and the `~/.config/umbriel` symlink together.
 
 One file per domain, not per app - a new program joins the file its domain already owns:
 
