@@ -1,0 +1,28 @@
+schema_version = 1
+
+[browser]
+always_show_tab_bar = false
+background_opacity = 0.95
+chooser_directories_first = true
+chooser_hidden_last = false
+chooser_sort_by = "modified"
+chooser_sort_descending = false
+chooser_view_mode = "grid"
+corner_radius_scale = 0.0
+directories_first = true
+drop_action = "move"
+grid_icon_size = 128
+group_by = "none"
+hidden_last = false
+list_icon_size = 40
+preview_width = 277
+restore_last_window = true
+show_hidden = false
+show_network = false
+show_preview = false
+show_sidebar = true
+sidebar_width = 216
+single_click_location_edit = true
+sort_by = "modified"
+sort_descending = false
+view_mode = "grid"

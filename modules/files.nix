@@ -5,7 +5,7 @@
     services.gvfs.enable = true;
   };
 
-  flake.modules.homeManager.metsker = { lib, pkgs, ... }:
+  flake.modules.homeManager.metsker = { lib, pkgs, dotfile, ... }:
     let
       extractAndTrash = pkgs.writeShellApplication {
         name = "extract-and-trash";
@@ -20,6 +20,8 @@
         pkgs._7zz-rar
       ];
 
+      # Base config only; luciole refuses to save GUI overrides to a symlinked settings.toml.
+      xdg.configFile."luciole/config.toml".source = dotfile "luciole/config.toml";
       xdg.dataFile."luciole/scripts/Extract and trash archive".source = "${extractAndTrash}/bin/extract-and-trash";
 
       xdg.mimeApps.defaultApplications = lib.genAttrs [

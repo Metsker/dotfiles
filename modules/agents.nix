@@ -93,12 +93,14 @@
         targets = lib.mapAttrs (_: dest: { enable = true; inherit dest; structure = "link"; }) skillDirs;
       };
 
-      # ln -sf survives Claude Code and OpenCode atomically rewriting config at runtime.
+      # ln -sf survives agents atomically rewriting runtime config files.
       home.activation.agentRuntimeConfigs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         cfg="${config.home.homeDirectory}/dotfiles/config"
-        run mkdir -p "$HOME/.claude" "$HOME/.config/opencode"
+        run mkdir -p "$HOME/.claude" "$HOME/.config/opencode" "$HOME/.gemini/antigravity-cli" "$HOME/.gemini/config"
         run ln -sf "$cfg/claude/settings.json" "$HOME/.claude/settings.json"
         run ln -sf "$cfg/opencode/opencode.json" "$HOME/.config/opencode/opencode.json"
+        run ln -sf "$cfg/agy/settings.json" "$HOME/.gemini/antigravity-cli/settings.json"
+        run ln -sf "$cfg/agy/config.json" "$HOME/.gemini/config/config.json"
       '';
 
       home.file =
@@ -117,6 +119,7 @@
         ]
         // {
           ".claude/keybindings.json".source = dotfile "claude/keybindings.json";
+          ".gemini/antigravity-cli/keybindings.json".source = dotfile "agy/keybindings.json";
           ".gemini/settings.json".source = dotfile "gemini/settings.json";
           ".pi/agent/settings.json".source = dotfile "pi/settings.json";
           ".pi/agent/keybindings.json".source = dotfile "pi/keybindings.json";

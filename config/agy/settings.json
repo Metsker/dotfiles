@@ -1,0 +1,29 @@
+{
+  "altScreenMode": "always",
+  "model": "Gemini 4 Neon (High)",
+  "orchestrator": {
+    "planner": "Gemini 4 Carbon (High)",
+    "executor": "Gemini 4 Neon (High)"
+  },
+  "permissions": {
+    "allow": [
+      "mcp(playwright/browser_navigate)",
+      "mcp(playwright/browser_evaluate)",
+      "mcp(playwright/browser_close)"
+    ]
+  },
+  "seasonalThemesOptIn": "winter-2026",
+  "showFeedbackSurvey": false,
+  "showTips": false,
+  "trustedWorkspaces": [
+    "/home/metsker/dotfiles",
+    "/home/metsker/gamedev/pixi-js/slot-editor",
+    "/home/metsker/.herdr/worktrees/slot-editor/slot-polish",
+    "/home/metsker/dev/teal",
+    "/home/metsker/notes",
+    "/home/metsker/.herdr/worktrees/slot-editor/3x3-paytables"
+  ],
+  "usageIndicators": [
+    "context"
+  ]
+}
