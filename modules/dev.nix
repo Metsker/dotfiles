@@ -60,13 +60,6 @@
       gifski
 
       herdr
-      termius
-
-      (writeShellApplication {
-        name = "bootstrap-remote";
-        runtimeInputs = [ openssh ];
-        text = builtins.readFile ../scripts/bootstrap-remote.sh;
-      })
 
       # Steam's prebuilt Aseprite CLI (steam-run isolates /tmp); drop if Hydra caches pkgs.aseprite.
       (writeShellApplication {

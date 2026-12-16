@@ -63,7 +63,7 @@ One file per domain, not per app - a new program joins the file its domain alrea
 | `desktop/session.nix` | noctalia, greetd, portals, screencast, voxtype, the wayland tool scripts |
 | `desktop/umbriel.nix` | the compositor: umbriel |
 | `shell.nix` | fish, monstar, alacritty, yazi, neovim, git |
-| `dev.nix` | toolchain, playwright browsers, herdr, remote host bootstrap |
+| `dev.nix` | toolchain, playwright browsers, herdr |
 | `apps.nix` | browser, media, chat, art, notes |
 | `files.nix` | the file manager (luciole) and its context-menu scripts |
 | `vpn.nix` | mihomo as the tunnel |
