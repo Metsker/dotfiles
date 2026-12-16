@@ -34,7 +34,6 @@ autostart = [
   "Telegram",
   "discord",
   "spotify",
-  "webapp https://notes.metsker.dev/brain",
 ]
 
 [[window_rule]]
@@ -63,11 +62,4 @@ match.app_id = "^spotify$"
 match.at_startup = true
 default_output = "eDP-1"
 default_workspace = 3
-default_focused = false
-
-[[window_rule]]
-match.app_id = "^chrome-notes[.]metsker[.]dev__brain-Default$"
-match.at_startup = true
-default_output = "eDP-1"
-default_workspace = 4
 default_focused = false
