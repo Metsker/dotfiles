@@ -426,14 +426,14 @@ browser_placement = "floating"
 [plugins]
 enabled = [
     "noctalia/screen_recorder",
-    "noctalia/wallhaven",
     "noctalia/timer",
     "metsker/voxtype",
     "metsker/nixos-update",
     "metsker/window-info",
     "metsker/osk",
     "knyrps/nix-search",
-    "ayagmar/headroom"
+    "ayagmar/headroom",
+    "noctalia/wallhaven"
 ]
 
     [[plugins.source]]
@@ -450,11 +450,6 @@ enabled = [
     kind = "path"
     location = "/home/metsker/dotfiles/config/noctalia/plugins"
     name = "local"
-
-    [[plugins.source]]
-    kind = "git"
-    location = "https://github.com/Metsker/noctalia-v5-claudecode"
-    name = "claudecode"
 
 [shell]
 avatar_path = "/home/metsker/Chest/Media/pics/a staff/4444.jpg"
@@ -520,10 +515,10 @@ wallpaper_scheme = "m3-content"
 directory = "~/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-x6128o.jpg"
+    path = "/home/metsker/Pictures/Wallpapers/wallhaven-0jdmkm.jpg"
 
     [wallpaper.last]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-x6128o.jpg"
+    path = "/home/metsker/Pictures/Wallpapers/wallhaven-0jdmkm.jpg"
 
     [wallpaper.monitors.DP-1]
     path = "/home/metsker/Pictures/Wallpapers/wallhaven-6lekex.jpg"
@@ -541,7 +536,7 @@ directory = "~/Pictures/Wallpapers"
     path = "/home/metsker/Pictures/Wallpapers/wallhaven-6lekex.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/metsker/Pictures/Wallpapers/wallhaven-1qoegw.jpg"
+    path = "/home/metsker/Pictures/Wallpapers/wallhaven-0jdmkm.jpg"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
@@ -568,7 +563,6 @@ type = "noctalia/timer:bar"
 
 [widget.battery]
 hide_when_full = true
-hide_when_plugged = true
 
 [widget.bluetooth]
 hide_when_adapter_off = true
