@@ -25,6 +25,16 @@
 
           cd "$notes_dir"
 
+          # Skip while a manual git operation is in progress.
+          git_dir="$(git rev-parse --git-dir)"
+          if [ -d "$git_dir/rebase-merge" ] || [ -d "$git_dir/rebase-apply" ] \
+            || [ -f "$git_dir/MERGE_HEAD" ] || [ -f "$git_dir/CHERRY_PICK_HEAD" ] \
+            || [ -f "$git_dir/REVERT_HEAD" ] || [ -f "$git_dir/BISECT_LOG" ] \
+            || [ -n "$(git ls-files -u)" ] || ! git symbolic-ref -q HEAD >/dev/null; then
+            echo "notes-sync: git operation in progress, skipping" >&2
+            exit 0
+          fi
+
           # Commit local edits first so offline work is never lost.
           if [ -n "$(git status --porcelain)" ]; then
             git add -A
@@ -97,7 +107,7 @@
       };
     in
     {
-      programs.git.settings.credential."https://notes.metsker.dev".helper = "store";
+      programs.git.settings.credential."https://git.metsker.dev".helper = "store";
 
       home.packages = [
         pkgs.zk
