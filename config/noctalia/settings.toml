@@ -65,7 +65,7 @@ sidebar_section = "none"
     type = "wallpaper"
 
     [[control_center.shortcuts]]
-    type = "noctalia/wallhaven:shortcut"
+    type = "noctalia/mpvpaper:shortcut"
 
 [desktop_widgets]
 schema_version = 2
@@ -412,6 +412,10 @@ provider_codex = "off"
 [plugin_settings."jrohland/claudecode"]
 popout_placement = "floating"
 
+[plugin_settings."noctalia/mpvpaper"]
+picker_placement = "floating"
+video_directory = "/home/metsker/Videos/Wallpapers"
+
 [plugin_settings."noctalia/screen_recorder"]
 audio_source = "default_output"
 hide_inactive = true
@@ -433,7 +437,8 @@ enabled = [
     "metsker/osk",
     "knyrps/nix-search",
     "ayagmar/headroom",
-    "noctalia/wallhaven"
+    "noctalia/wallhaven",
+    "noctalia/mpvpaper"
 ]
 
     [[plugins.source]]
@@ -519,13 +524,13 @@ transition_on_startup = true
     path = "/home/metsker/dotfiles/wallpapers/wallhaven-x6128o.jpg"
 
     [wallpaper.last]
-    path = "/home/metsker/dotfiles/wallpapers/wallhaven-x6128o.jpg"
+    path = "/home/metsker/.cache/noctalia/mpvpaper/_home_metsker_Videos_Wallpapers_green_leaves_3840x2160_mp4.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/metsker/dotfiles/wallpapers/wallhaven-x6128o.jpg"
+    path = "/home/metsker/.cache/noctalia/mpvpaper/_home_metsker_Videos_Wallpapers_green_leaves_3840x2160_mp4.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/metsker/dotfiles/wallpapers/wallhaven-x6128o.jpg"
+    path = "/home/metsker/.cache/noctalia/mpvpaper/_home_metsker_Videos_Wallpapers_green_leaves_3840x2160_mp4.jpg"
 
 [widget.active_window]
 min_length = 0
