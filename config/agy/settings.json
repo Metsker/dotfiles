@@ -15,6 +15,7 @@
   "seasonalThemesOptIn": "winter-2026",
   "showFeedbackSurvey": false,
   "showTips": false,
+  "toolPermission": "always-proceed",
   "trustedWorkspaces": [
     "/home/metsker/dotfiles",
     "/home/metsker/gamedev/pixi-js/slot-editor",
