@@ -127,7 +127,10 @@
         notesSync
       ];
 
-      home.sessionVariables.ZK_NOTEBOOK_DIR = notesDir;
+      home.sessionVariables = {
+        ZK_NOTEBOOK_DIR = notesDir;
+        ZK_JOURNAL_DIR = "${notesDir}/Journal";
+      };
 
       systemd.user.services.notes-watch = {
         Unit = {
