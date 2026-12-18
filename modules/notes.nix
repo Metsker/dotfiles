@@ -1,11 +1,19 @@
 {
-  flake.modules.homeManager.metsker = { config, pkgs, ... }:
+  flake.modules.homeManager.metsker =
+    { config, pkgs, ... }:
     let
       notesDir = "${config.home.homeDirectory}/notes";
 
       notesSync = pkgs.writeShellApplication {
         name = "notes-sync";
-        runtimeInputs = with pkgs; [ git zk util-linux libnotify coreutils inetutils ];
+        runtimeInputs = with pkgs; [
+          git
+          zk
+          util-linux
+          libnotify
+          coreutils
+          inetutils
+        ];
         text = ''
           set -euo pipefail
 
@@ -64,7 +72,12 @@
 
       notesWatch = pkgs.writeShellApplication {
         name = "notes-watch";
-        runtimeInputs = with pkgs; [ inotify-tools util-linux coreutils notesSync ];
+        runtimeInputs = with pkgs; [
+          inotify-tools
+          util-linux
+          coreutils
+          notesSync
+        ];
         text = ''
           set -euo pipefail
 

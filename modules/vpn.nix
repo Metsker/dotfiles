@@ -22,15 +22,16 @@
     ];
 
     # Reapply resolved routing; mihomo's polkit call doesn't survive restarts.
-    systemd.services.mihomo.serviceConfig.ExecStartPost = "-+${pkgs.writeShellScript "mihomo-resolved" ''
-      for _ in {1..100}; do
-        [ -e /sys/class/net/mihomo ] && break
-        ${pkgs.coreutils}/bin/sleep 0.1
-      done
-      ${pkgs.systemd}/bin/resolvectl domain mihomo '~.'
-      ${pkgs.systemd}/bin/resolvectl default-route mihomo true
-      ${pkgs.systemd}/bin/resolvectl dns mihomo 198.18.0.2
-    ''}";
+    systemd.services.mihomo.serviceConfig.ExecStartPost =
+      "-+${pkgs.writeShellScript "mihomo-resolved" ''
+        for _ in {1..100}; do
+          [ -e /sys/class/net/mihomo ] && break
+          ${pkgs.coreutils}/bin/sleep 0.1
+        done
+        ${pkgs.systemd}/bin/resolvectl domain mihomo '~.'
+        ${pkgs.systemd}/bin/resolvectl default-route mihomo true
+        ${pkgs.systemd}/bin/resolvectl dns mihomo 198.18.0.2
+      ''}";
 
     # TUN replies fail strict reverse-path checks.
     networking.firewall = {

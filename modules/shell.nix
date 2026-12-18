@@ -12,7 +12,11 @@ in
 
     users.users.metsker.shell = pkgs.fish;
 
-    environment.systemPackages = with pkgs; [ alacritty neovim git ];
+    environment.systemPackages = with pkgs; [
+      alacritty
+      neovim
+      git
+    ];
 
     environment.sessionVariables = {
       EDITOR = "nvim";
@@ -30,7 +34,8 @@ in
     };
   };
 
-  flake.modules.homeManager.metsker = { pkgs, dotfile, ... }:
+  flake.modules.homeManager.metsker =
+    { pkgs, dotfile, ... }:
     let
       monstar = inputs.monstar.packages.${pkgs.stdenv.hostPlatform.system}.default;
     in
@@ -115,7 +120,10 @@ in
         terminal = true;
         type = "Application";
         icon = "nvim";
-        categories = [ "Utility" "TextEditor" ];
+        categories = [
+          "Utility"
+          "TextEditor"
+        ];
         mimeType = [ "text/plain" ];
       };
 
@@ -125,7 +133,10 @@ in
         exec = "${terminal} --app-id dua -e dua i /";
         type = "Application";
         icon = "disk-usage-analyzer";
-        categories = [ "System" "Utility" ];
+        categories = [
+          "System"
+          "Utility"
+        ];
       };
 
       xdg.mimeApps.defaultApplications = {

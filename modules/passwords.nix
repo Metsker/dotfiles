@@ -11,7 +11,10 @@
     programs.password-store = {
       enable = true;
       # Includes wl-copy for `pass -c`.
-      package = pkgs.pass-wayland.withExtensions (exts: [ exts.pass-otp exts.pass-import ]);
+      package = pkgs.pass-wayland.withExtensions (exts: [
+        exts.pass-otp
+        exts.pass-import
+      ]);
     };
   };
 }

@@ -16,7 +16,10 @@
     boot.kernelParams = [ "quiet" ];
     boot.consoleLogLevel = 3;
 
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
+    nix.settings.experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     nix.settings.auto-optimise-store = true;
 
     nixpkgs.config.allowUnfree = true;

@@ -5,11 +5,22 @@
     services.gvfs.enable = true;
   };
 
-  flake.modules.homeManager.metsker = { lib, pkgs, dotfile, ... }:
+  flake.modules.homeManager.metsker =
+    {
+      lib,
+      pkgs,
+      dotfile,
+      ...
+    }:
     let
       extractAndTrash = pkgs.writeShellApplication {
         name = "extract-and-trash";
-        runtimeInputs = with pkgs; [ unar glib libnotify coreutils ];
+        runtimeInputs = with pkgs; [
+          unar
+          glib
+          libnotify
+          coreutils
+        ];
         text = builtins.readFile ../scripts/extract-and-trash.sh;
       };
     in
@@ -21,7 +32,8 @@
 
       # Base config only; luciole refuses to save GUI overrides to a symlinked settings.toml.
       xdg.configFile."luciole/config.toml".source = dotfile "luciole/config.toml";
-      xdg.dataFile."luciole/scripts/Extract and trash archive".source = "${extractAndTrash}/bin/extract-and-trash";
+      xdg.dataFile."luciole/scripts/Extract and trash archive".source =
+        "${extractAndTrash}/bin/extract-and-trash";
 
       xdg.mimeApps.defaultApplications = lib.genAttrs [
         "inode/directory"
@@ -35,7 +47,6 @@
         "application/x-bzip2-compressed-tar"
         "application/x-xz-compressed-tar"
         "application/x-zstd-compressed-tar"
-      ]
-        (_: "dev.noctalia.luciole.desktop");
+      ] (_: "dev.noctalia.luciole.desktop");
     };
 }

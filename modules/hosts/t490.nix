@@ -2,7 +2,10 @@
 
 {
   flake.modules.nixos.t490 = { pkgs, ... }: {
-    imports = [ ./_t490-hardware.nix inputs.disko.nixosModules.disko ];
+    imports = [
+      ./_t490-hardware.nix
+      inputs.disko.nixosModules.disko
+    ];
 
     # Layout for nixos-anywhere; passwordFile is only read at install time.
     disko.devices.disk.main = {

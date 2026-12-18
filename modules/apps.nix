@@ -52,7 +52,8 @@
     })
   ];
 
-  flake.modules.homeManager.metsker = { config, pkgs, ... }:
+  flake.modules.homeManager.metsker =
+    { config, pkgs, ... }:
     let
       teal = "${config.home.homeDirectory}/dev/teal/build/teal";
       browser = "teal.desktop";
@@ -65,11 +66,25 @@
         genericName = "Web Browser";
         exec = "${teal} %u";
         icon = "web-browser";
-        categories = [ "Network" "WebBrowser" ];
-        mimeType = [ "text/html" "application/xhtml+xml" "x-scheme-handler/http" "x-scheme-handler/https" ];
+        categories = [
+          "Network"
+          "WebBrowser"
+        ];
+        mimeType = [
+          "text/html"
+          "application/xhtml+xml"
+          "x-scheme-handler/http"
+          "x-scheme-handler/https"
+        ];
         actions = {
-          new-window = { name = "New Window"; exec = "${teal} --new-window"; };
-          private = { name = "New Private Window"; exec = "${teal} --private"; };
+          new-window = {
+            name = "New Window";
+            exec = "${teal} --new-window";
+          };
+          private = {
+            name = "New Private Window";
+            exec = "${teal} --private";
+          };
         };
       };
 

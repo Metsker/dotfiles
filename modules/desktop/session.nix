@@ -32,79 +32,111 @@
     voxtype.package = pkgs.voxtype-vulkan;
   };
 
-  flake.modules.homeManager.metsker = { config, lib, pkgs, dotfile, ... }: {
-    imports = [{
-      options.voxtype.package = lib.mkOption { type = lib.types.package; default = pkgs.voxtype-onnx; };
-    }];
+  flake.modules.homeManager.metsker =
+    {
+      config,
+      lib,
+      pkgs,
+      dotfile,
+      ...
+    }:
+    {
+      imports = [
+        {
+          options.voxtype.package = lib.mkOption {
+            type = lib.types.package;
+            default = pkgs.voxtype-onnx;
+          };
+        }
+      ];
 
-    xdg.configFile.voxtype.source = dotfile "voxtype";
+      xdg.configFile.voxtype.source = dotfile "voxtype";
 
-    programs.noctalia = {
-      enable = true;
-      systemd.enable = true;
+      programs.noctalia = {
+        enable = true;
+        systemd.enable = true;
+      };
+
+      home.file.".local/state/noctalia/settings.toml".source = dotfile "noctalia/settings.toml";
+
+      systemd.user.services.voxtype = {
+        Unit = {
+          Description = "Voxtype push-to-talk dictation daemon";
+          PartOf = [ "graphical-session.target" ];
+          After = [ "graphical-session.target" ];
+        };
+        Service = {
+          ExecStart = "${config.voxtype.package}/bin/voxtype daemon";
+          Restart = "on-failure";
+          RestartSec = 3;
+        };
+        Install.WantedBy = [ "graphical-session.target" ];
+      };
+
+      home.packages =
+        with pkgs;
+        let
+          # Compositor query shim used by the tools below.
+          wminfo = writeShellApplication {
+            name = "wminfo";
+            runtimeInputs = [
+              jq
+              gnused
+              gnugrep
+              coreutils
+              umbriel
+            ];
+            text = builtins.readFile ../../scripts/wminfo.sh;
+          };
+          # Desktop layout with Cyrillic (nixpkgs defaults to phone).
+          wvkbd-deskintl = wvkbd.overrideAttrs {
+            makeFlags = [ "LAYOUT=deskintl" ];
+            # Clamp wl_compositor to 5 for umbriel; drop once wvkbd > 0.21 fixes it.
+            postPatch = ''
+              substituteInPlace main.c --replace-fail \
+                '&wl_compositor_interface, 6)' '&wl_compositor_interface, version < 6 ? version : 6)'
+            '';
+          };
+        in
+        [
+          wminfo
+          config.voxtype.package
+
+          (writeShellApplication {
+            name = "textpicker";
+            runtimeInputs = [
+              tesseract
+              wl-clipboard
+              libnotify
+            ];
+            text = builtins.readFile ../../scripts/textpicker.sh;
+          })
+          (writeShellApplication {
+            name = "clipboard";
+            runtimeInputs = [
+              wtype
+              wminfo
+            ];
+            text = builtins.readFile ../../scripts/clipboard.sh;
+          })
+          (writeShellApplication {
+            name = "record";
+            runtimeInputs = [
+              config.programs.noctalia.package
+              procps
+              gnused
+            ];
+            text = builtins.readFile ../../scripts/record.sh;
+          })
+          (writeShellApplication {
+            name = "voxtype-postprocess";
+            runtimeInputs = [ ];
+            text = builtins.readFile ../../scripts/voxtype-postprocess.sh;
+          })
+          wvkbd-deskintl
+
+          wl-clipboard
+          libnotify
+        ];
     };
-
-    home.file.".local/state/noctalia/settings.toml".source = dotfile "noctalia/settings.toml";
-
-    systemd.user.services.voxtype = {
-      Unit = {
-        Description = "Voxtype push-to-talk dictation daemon";
-        PartOf = [ "graphical-session.target" ];
-        After = [ "graphical-session.target" ];
-      };
-      Service = {
-        ExecStart = "${config.voxtype.package}/bin/voxtype daemon";
-        Restart = "on-failure";
-        RestartSec = 3;
-      };
-      Install.WantedBy = [ "graphical-session.target" ];
-    };
-
-    home.packages = with pkgs; let
-      # Compositor query shim used by the tools below.
-      wminfo = writeShellApplication {
-        name = "wminfo";
-        runtimeInputs = [ jq gnused gnugrep coreutils umbriel ];
-        text = builtins.readFile ../../scripts/wminfo.sh;
-      };
-      # Desktop layout with Cyrillic (nixpkgs defaults to phone).
-      wvkbd-deskintl = wvkbd.overrideAttrs {
-        makeFlags = [ "LAYOUT=deskintl" ];
-        # Clamp wl_compositor to 5 for umbriel; drop once wvkbd > 0.21 fixes it.
-        postPatch = ''
-          substituteInPlace main.c --replace-fail \
-            '&wl_compositor_interface, 6)' '&wl_compositor_interface, version < 6 ? version : 6)'
-        '';
-      };
-    in
-    [
-      wminfo
-      config.voxtype.package
-
-      (writeShellApplication {
-        name = "textpicker";
-        runtimeInputs = [ tesseract wl-clipboard libnotify ];
-        text = builtins.readFile ../../scripts/textpicker.sh;
-      })
-      (writeShellApplication {
-        name = "clipboard";
-        runtimeInputs = [ wtype wminfo ];
-        text = builtins.readFile ../../scripts/clipboard.sh;
-      })
-      (writeShellApplication {
-        name = "record";
-        runtimeInputs = [ config.programs.noctalia.package procps gnused ];
-        text = builtins.readFile ../../scripts/record.sh;
-      })
-      (writeShellApplication {
-        name = "voxtype-postprocess";
-        runtimeInputs = [ ];
-        text = builtins.readFile ../../scripts/voxtype-postprocess.sh;
-      })
-      wvkbd-deskintl
-
-      wl-clipboard
-      libnotify
-    ];
-  };
 }

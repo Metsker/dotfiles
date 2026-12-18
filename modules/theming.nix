@@ -11,7 +11,8 @@
     ];
   };
 
-  flake.modules.homeManager.metsker = { pkgs, ... }:
+  flake.modules.homeManager.metsker =
+    { pkgs, ... }:
     let
       gtkCss = ''
         @import url("noctalia.css");

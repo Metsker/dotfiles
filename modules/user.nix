@@ -22,8 +22,8 @@
     home.homeDirectory = "/home/metsker";
 
     # Out-of-store symlink to config/<path>.
-    _module.args.dotfile = path:
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/${path}";
+    _module.args.dotfile =
+      path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/${path}";
 
     xdg.mimeApps.enable = true;
 

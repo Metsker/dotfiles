@@ -6,7 +6,8 @@
 
     networking.hostName = "pc";
 
-    boot.initrd.luks.devices."luks-da92cd42-5072-4b32-9bdb-cd6ab64ff710".device = "/dev/disk/by-uuid/da92cd42-5072-4b32-9bdb-cd6ab64ff710";
+    boot.initrd.luks.devices."luks-da92cd42-5072-4b32-9bdb-cd6ab64ff710".device =
+      "/dev/disk/by-uuid/da92cd42-5072-4b32-9bdb-cd6ab64ff710";
 
     services.xserver.videoDrivers = [ "nvidia" ];
 
