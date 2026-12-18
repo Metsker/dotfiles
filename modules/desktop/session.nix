@@ -105,7 +105,6 @@
 
       wl-clipboard
       libnotify
-      mpvpaper
     ];
   };
 }
