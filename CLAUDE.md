@@ -10,7 +10,7 @@ No build system, no tests - the rebuild is the test.
 nh os switch          # rebuild + activate (nh is pinned to this flake in modules/system.nix)
 nh os boot            # activate on next boot
 nix flake update nixpkgs  # update one input; `nix flake update` updates all
-nixpkgs-fmt modules/  # formatter; `nil` is the LSP
+nixfmt modules/       # formatter; `nixd` is the LSP
 git submodule update --init  # config/nvim is a submodule (github.com/Metsker/nvim)
 ```
 
