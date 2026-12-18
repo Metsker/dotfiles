@@ -30,6 +30,6 @@ run  = 'shell "lazygit" --block'
 desc = "Open lazygit here"
 
 [[mgr.prepend_keymap]]
-on   = [ "C" ]
-run  = 'shell "claude" --block'
-desc = "Open claude here"
+on   = [ "A" ]
+run  = 'shell "$AGENT" --block'
+desc = "Open $AGENT here"

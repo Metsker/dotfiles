@@ -1,9 +1,15 @@
 { inputs, ... }:
 
+let
+  agent = "agy";
+in
 {
-  flake.modules.nixos.base.nix.settings = {
-    extra-substituters = [ "https://cache.numtide.com" ];
-    extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
+  flake.modules.nixos.base = {
+    environment.sessionVariables.AGENT = agent;
+    nix.settings = {
+      extra-substituters = [ "https://cache.numtide.com" ];
+      extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
+    };
   };
 
   flake.modules.homeManager.metsker = { config, lib, pkgs, dotfile, ... }:
@@ -12,7 +18,6 @@
       linkTo = source: paths: lib.genAttrs paths (_: { inherit source; });
 
       skillDirs = {
-        claude = ".claude/skills";
         agents = ".agents/skills";
         antigravity = ".gemini/config/skills";
       };
@@ -70,7 +75,7 @@
           enableAll = [ "pixijs" "karpathy" "frontend-design" ];
           # Pick only modern-web-guidance from the repo, skipping chrome-extensions.
           enable = [ "modern-web-guidance" ];
-          # Flatten mattpocock's nested categories for Claude Code.
+          # Flatten mattpocock's nested categories.
           explicit =
             let
               paths = map (lib.removePrefix "./skills/")
@@ -80,7 +85,7 @@
               (map
                 (path: lib.nameValuePair (baseNameOf path) { from = "mattpocock"; inherit path; })
                 (lib.remove "engineering/code-review" paths)) // {
-              # Renamed to avoid colliding with Claude Code's built-in /code-review.
+              # Renamed to avoid colliding with built-in /code-review commands.
               mattpocock-code-review = {
                 from = "mattpocock";
                 path = "engineering/code-review";
@@ -96,8 +101,7 @@
       # ln -sf survives agents atomically rewriting runtime config files.
       home.activation.agentRuntimeConfigs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         cfg="${config.home.homeDirectory}/dotfiles/config"
-        run mkdir -p "$HOME/.claude" "$HOME/.config/opencode" "$HOME/.gemini/antigravity-cli" "$HOME/.gemini/config"
-        run ln -sf "$cfg/claude/settings.json" "$HOME/.claude/settings.json"
+        run mkdir -p "$HOME/.config/opencode" "$HOME/.gemini/antigravity-cli" "$HOME/.gemini/config"
         run ln -sf "$cfg/opencode/opencode.json" "$HOME/.config/opencode/opencode.json"
         run ln -sf "$cfg/agy/settings.json" "$HOME/.gemini/antigravity-cli/settings.json"
         run ln -sf "$cfg/agy/config.json" "$HOME/.gemini/config/config.json"
@@ -106,7 +110,6 @@
       home.file =
         ownSkills
         // linkTo (dotfile "AGENTS.md") [
-          ".claude/CLAUDE.md"
           ".config/opencode/AGENTS.md"
           ".gemini/AGENTS.md"
           ".gemini/config/AGENTS.md"
@@ -118,7 +121,6 @@
           ".pi/agent/mcp.json"
         ]
         // {
-          ".claude/keybindings.json".source = dotfile "claude/keybindings.json";
           ".gemini/antigravity-cli/keybindings.json".source = dotfile "agy/keybindings.json";
           ".gemini/settings.json".source = dotfile "gemini/settings.json";
           ".pi/agent/settings.json".source = dotfile "pi/settings.json";
@@ -127,18 +129,14 @@
         };
 
       home.packages = with pkgs; [
-        # =form required: --mcp-config is variadic and eats the subcommand otherwise.
-        (writeShellScriptBin "claude" ''
-          exec ${llm-agents.claude-code}/bin/claude --mcp-config=${mcpConfig} "$@"
-        '')
         # Force Kitty graphics; monstar and herdr don't answer XTVERSION as kitty/Ghostty.
         (writeShellScriptBin "agy" ''
           AGY_CLI_GRAPHICS="''${AGY_CLI_GRAPHICS:-kitty}" exec ${llm-agents.antigravity-cli}/bin/agy "$@"
         '')
         (writeShellApplication {
-          name = "claude-notify";
+          name = "tg-notify";
           runtimeInputs = [ curl jq coreutils ];
-          text = builtins.readFile ../scripts/claude-notify.sh;
+          text = builtins.readFile ../scripts/tg-notify.sh;
         })
         (writeShellApplication {
           name = "offscreen";
@@ -152,7 +150,6 @@
       ];
 
       programs.fish.shellAliases = {
-        c = "claude";
         o = "opencode";
         a = "agy";
       };

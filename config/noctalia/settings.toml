@@ -409,9 +409,6 @@ panel_placement = "floating"
 provider_claude = "off"
 provider_codex = "off"
 
-[plugin_settings."jrohland/claudecode"]
-popout_placement = "floating"
-
 [plugin_settings."noctalia/mpvpaper"]
 picker_placement = "floating"
 video_directory = "/home/metsker/Videos/Wallpapers"
@@ -501,7 +498,7 @@ wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "kcolorscheme", "luciole", "umbriel" ]
-    community_ids = [ "claude-code", "opencode", "neovim", "prismlauncher", "herdr", "yazi" ]
+    community_ids = [ "opencode", "neovim", "prismlauncher", "herdr", "yazi" ]
 
         [theme.templates.user.monstar]
         input_path = "/home/metsker/dotfiles/config/noctalia/templates/monstar"

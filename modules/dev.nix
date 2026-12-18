@@ -35,8 +35,6 @@
       lua-language-server
       stylua
 
-      # Used by Claude Code's typescript-lsp plugin.
-      typescript-language-server
       biome
 
       luau

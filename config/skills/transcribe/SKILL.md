@@ -16,7 +16,7 @@ itself as something else entirely.
 
 ```bash
 out=$(mktemp -d)
-python3 ~/.claude/skills/transcribe/chunk.py recording.mp4 "$out" | while read -r f; do
+python3 ~/.agents/skills/transcribe/chunk.py recording.mp4 "$out" | while read -r f; do
   voxtype transcribe "$f" 2>/dev/null
 done | sed 's/\x1b\[[0-9;]*m//g' \
      | grep -vE '^(Loading audio file|Audio format|Processing |[0-9]{4}-[0-9]{2}-[0-9]{2}T)' \
