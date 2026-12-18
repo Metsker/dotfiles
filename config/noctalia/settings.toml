@@ -594,6 +594,7 @@ type = "metsker/nixos-update:update"
 [widget.usage]
 bar_style = "value"
 type = "ayagmar/headroom:usage"
+window = "weekly"
 
 [widget.volume.actions]
 scroll_down = "volume-down 1"
